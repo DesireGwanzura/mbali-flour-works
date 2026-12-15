@@ -268,10 +268,18 @@
       pastries: "./assets/images/pastries.jpg",
       cookies: "./assets/images/cookies.jpg",
       tart: "./assets/images/tart.jpg",
-      craft: "./assets/images/craft.jpg"
+      craft: "./assets/images/craft.jpg",
+      preciousButterflyCake: "./assets/images/precious_butterfly_cake.jpg",
+      preciousGraduationCake: "./assets/images/precious_graduation_cake.jpg",
+      preciousSconesTray: "./assets/images/precious_scones_tray.jpg",
+      preciousSconesBowl: "./assets/images/precious_scones_bowl.jpg"
     };
 
     const PRODUCT_PRESET_IMAGES = [
+      { key: "preciousButterflyCake", label: "Gold Butterfly Birthday Cake", src: ASSETS.preciousButterflyCake },
+      { key: "preciousGraduationCake", label: "Two-Tier Graduation Cake", src: ASSETS.preciousGraduationCake },
+      { key: "preciousSconesTray", label: "Golden Buttermilk Scones (24)", src: ASSETS.preciousSconesTray },
+      { key: "preciousSconesBowl", label: "Homemade Scones Bowl (12)", src: ASSETS.preciousSconesBowl },
       { key: "cake", label: "Dusty Rose Celebration Cake", src: ASSETS.cake },
       { key: "sourdough", label: "Botanical Country Sourdough", src: ASSETS.sourdough },
       { key: "cupcakes", label: "Rosewater & Pistachio Cupcakes", src: ASSETS.cupcakes },
@@ -293,7 +301,7 @@
     /* ============================================================
        2. INITIAL SEED DATA & STORAGE SERVICE (BACKEND-READY LAYER)
        ============================================================ */
-    const STORAGE_KEY = "mfw_mvp_state_v1";
+    const STORAGE_KEY = "mfw_mvp_state_v2";
 
     function createInitialState() {
       return {
@@ -423,6 +431,74 @@
           }
         ],
         products: [
+          {
+            id: "prd-real-1",
+            sellerId: "sel-1",
+            name: "Gold Butterfly Buttercream Birthday Cake",
+            shortDescription: "Tall ivory buttercream birthday cake with piped rosettes, gold pearls & metallic butterflies.",
+            description: "Hand-baked signature birthday celebration cake finished in smooth ivory buttercream, crowned with piped cream rosettes, delicate gold sugar pearls, custom black Happy Birthday lettering, and metallic gold cutout butterflies on a scalloped gold board.",
+            category: "Cakes",
+            price: 580,
+            image: ASSETS.preciousButterflyCake,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "48 hours advance notice · Custom colours & message available",
+            allergens: "Wheat (Gluten), Dairy, Eggs",
+            tags: ["Birthday", "Signature", "Custom"],
+            createdAt: "2026-12-15T09:40:00Z"
+          },
+          {
+            id: "prd-real-2",
+            sellerId: "sel-1",
+            name: "Two-Tier Custom Graduation Cake",
+            shortDescription: "Bespoke two-tier fondant celebration cake customized with graduate name & school theme.",
+            description: "Celebratory two-tier custom fondant cake handcrafted for milestone graduations and school achievements. Features bespoke chalkboard name lettering, vibrant themed fondant detailing, and twisted ribbon trim on a sturdy embossed board.",
+            category: "Special Occasion",
+            price: 850,
+            image: ASSETS.preciousGraduationCake,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "72 hours advance notice · Personalized name & colours",
+            allergens: "Wheat (Gluten), Dairy, Eggs",
+            tags: ["Graduation", "Two-Tier", "Bespoke"],
+            createdAt: "2026-12-15T09:38:00Z"
+          },
+          {
+            id: "prd-real-3",
+            sellerId: "sel-1",
+            name: "Golden Buttermilk Scones — Full Tray (24)",
+            shortDescription: "24 freshly baked square homemade buttermilk scones with tender crumb & golden tops.",
+            description: "A generous full-tray batch of 24 traditional square-cut homemade buttermilk scones baked to a warm golden finish. Soft and flaky inside—ideal for family gatherings, office mornings, church teas, and weekend brunches.",
+            category: "Pastries",
+            price: 180,
+            image: ASSETS.preciousSconesTray,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "Baked fresh to order · 24 square scones",
+            allergens: "Wheat (Gluten), Dairy, Eggs",
+            tags: ["Scones", "Full Batch", "Bestseller"],
+            createdAt: "2026-12-15T09:35:00Z"
+          },
+          {
+            id: "prd-real-4",
+            sellerId: "sel-1",
+            name: "Homemade Buttermilk Scones — Family Pack (12)",
+            shortDescription: "12 warm golden square buttermilk scones ready for tea, jam & fresh cream.",
+            description: "A dozen of our signature rustic square-cut buttermilk scones, baked fresh with golden-brown tops and soft, crumbly centers. Pair with strawberry jam, butter, and whipped cream.",
+            category: "Pastries",
+            price: 95,
+            image: ASSETS.preciousSconesBowl,
+            available: true,
+            active: true,
+            featured: false,
+            prepInfo: "Same-day or next-day collection · 12 scones",
+            allergens: "Wheat (Gluten), Dairy, Eggs",
+            tags: ["Scones", "Tea Time", "Family Pack"],
+            createdAt: "2026-12-15T09:32:00Z"
+          },
           {
             id: "prd-1",
             sellerId: "sel-1",
