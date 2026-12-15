@@ -301,7 +301,7 @@
     /* ============================================================
        2. INITIAL SEED DATA & STORAGE SERVICE (BACKEND-READY LAYER)
        ============================================================ */
-    const STORAGE_KEY = "mfw_mvp_state_v2";
+    const STORAGE_KEY = "mfw_mvp_state_v3";
 
     function createInitialState() {
       return {
@@ -310,11 +310,11 @@
           {
             id: "usr-admin-1",
             role: "admin",
-            firstName: "Precious",
-            lastName: "Admin",
-            email: "admin@mbaliflourworks.demo",
+            firstName: "Desire",
+            lastName: "Gwanzura",
+            email: "gwanzuradesire@gmail.com",
             phone: "+27 00 000 0001",
-            passwordHash: "demo_admin_2026", // MVP local demo only; production requires Argon2id/bcrypt on server
+            passwordHash: "demo_admin_2026", // MVP local demo only; production requires server-side Google OAuth / RBAC
             createdAt: "2026-11-01T08:00:00Z"
           },
           {
@@ -3401,7 +3401,7 @@
             <button type="button" onclick="quickSwitchRole('usr-cust-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-cust-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Customer · Thandi Mokoena</button>
             <button type="button" onclick="quickSwitchRole('usr-seller-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-seller-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Approved Seller · Precious (Studio)</button>
             <button type="button" onclick="quickSwitchRole('usr-seller-4')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-seller-4" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Pending Seller · Karoo Honey & Rye</button>
-            <button type="button" onclick="quickSwitchRole('usr-admin-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-admin-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Administrator · Provisioned Admin</button>
+            <button type="button" onclick="quickSwitchRole('usr-admin-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-admin-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Administrator · Desire (gwanzuradesire@gmail.com)</button>
           </div>
           <div class="pt-2 border-t border-[#F3EAE0] flex items-center justify-between">
             <button type="button" onclick="DataService.reset(); UI.demoHelperOpen=false; navigate('home'); showToast('Demo data reset to initial state.', 'info');" class="text-[11px] text-berry hover:underline">Reset Demo Data</button>
