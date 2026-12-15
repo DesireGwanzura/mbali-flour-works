@@ -1,0 +1,3380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mbali Flour Works — Artisanal Bakery Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ============================================================
+       MBALI FLOUR WORKS — OFFICIAL DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --bg-flour-cream: #FAF5EE;
+      --bg-surface: #FFFFFF;
+      --bg-warm-tint: #F3EAE0;
+      --accent-dusty-rose: #D48C94;
+      --accent-dusty-rose-soft: #F7E8EA;
+      --accent-caramel: #C68B59;
+      --accent-caramel-soft: #F5E9DC;
+      --accent-berry: #7A3E48;
+      --accent-berry-hover: #633039;
+      --text-cocoa: #3B2621;
+      --text-muted: #6E5A53;
+      --border-subtle: #E7DCCE;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 10px 30px -12px rgba(59, 38, 33, 0.10);
+      --shadow-card: 0 4px 20px -6px rgba(59, 38, 33, 0.08);
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-flour-cream);
+      color: var(--text-cocoa);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle artisanal paper-grain background texture */
+    .grain-bg {
+      background-color: var(--bg-flour-cream);
+      background-image: radial-gradient(rgba(59, 38, 33, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .font-serif-brand { font-family: var(--font-serif); }
+    .text-cocoa { color: var(--text-cocoa); }
+    .text-muted { color: var(--text-muted); }
+    .text-caramel { color: var(--accent-caramel); }
+    .text-berry { color: var(--accent-berry); }
+    .bg-flour { background-color: var(--bg-flour-cream); }
+    .bg-warm-tint { background-color: var(--bg-warm-tint); }
+    .bg-berry { background-color: var(--accent-berry); }
+    .bg-cocoa { background-color: var(--text-cocoa); }
+    .border-warm { border-color: var(--border-subtle); }
+
+    /* Caramel hairline divider */
+    .caramel-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-caramel), transparent);
+      opacity: 0.45;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--accent-berry);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-berry-hover);
+      box-shadow: 0 8px 20px -6px rgba(122, 62, 72, 0.45);
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-cocoa);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, border-color 160ms ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-warm-tint);
+      border-color: var(--accent-caramel);
+    }
+    .btn-secondary:active:not(:disabled) { transform: scale(0.98); }
+
+    .btn-cocoa {
+      background-color: var(--text-cocoa);
+      color: var(--bg-flour-cream);
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 160ms ease;
+    }
+    .btn-cocoa:hover:not(:disabled) { opacity: 0.92; }
+    .btn-cocoa:active:not(:disabled) { transform: scale(0.98); }
+
+    /* Cards & Hover Micro-interactions */
+    .editorial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(198, 139, 89, 0.45);
+    }
+    .editorial-card img.zoom-img {
+      transition: transform 500ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .editorial-card:hover img.zoom-img {
+      transform: scale(1.04);
+    }
+
+    /* Inputs & Focus Accessibility */
+    .mfw-input {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.625rem 0.875rem;
+      color: var(--text-cocoa);
+      font-size: 0.9375rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .mfw-input:focus {
+      outline: none;
+      border-color: var(--accent-caramel);
+      box-shadow: 0 0 0 3px rgba(198, 139, 89, 0.18);
+    }
+    button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-berry);
+      outline-offset: 2px;
+    }
+
+    /* Scroll-Triggered Hero Video/Motion Stage */
+    .hero-media-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background-color: #2B1C18;
+      box-shadow: 0 24px 60px -20px rgba(59, 38, 33, 0.28);
+    }
+    .hero-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+      will-change: transform;
+    }
+    .hero-media-frame.is-scroll-active .hero-poster-img {
+      transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+    }
+    /* Subtle sunlit flour-dust shimmer when scroll-active (fallback when no custom MP4 is loaded) */
+    .hero-ambient-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 28% 35%, rgba(250, 245, 238, 0.24), transparent 55%),
+                  radial-gradient(circle at 75% 65%, rgba(212, 140, 148, 0.16), transparent 50%);
+      transition: opacity 900ms ease;
+    }
+    .hero-media-frame.is-scroll-active .hero-ambient-light {
+      opacity: 1;
+      animation: warmBreathe 7s ease-in-out infinite alternate;
+    }
+    @keyframes warmBreathe {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+      100% { transform: scale(1.06) translate(1.5%, -1.2%); opacity: 1; }
+    }
+
+    /* Toast & Modal transitions */
+    .toast-item {
+      animation: toastSlideIn 220ms ease-out forwards;
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .badge-approved { background: #E9F4EC; color: #225E36; }
+    .badge-pending { background: #FBF1DF; color: #8A5A12; }
+    .badge-rejected { background: #FCE8EA; color: #962D3A; }
+    .badge-suspended { background: #EFECEB; color: #5C4B47; }
+    .badge-rose { background: var(--accent-dusty-rose-soft); color: var(--accent-berry); }
+    .badge-caramel { background: var(--accent-caramel-soft); color: #7C4F28; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-poster-img, .hero-ambient-light, .editorial-card, .editorial-card img.zoom-img {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="grain-bg min-h-screen flex flex-col">
+  <!-- One-shot Flour Sprinkle Overlay Canvas (fires on first scroll transition into items) -->
+  <canvas id="flour-sprinkle-canvas" class="fixed inset-0 z-30 pointer-events-none hidden" aria-hidden="true"></canvas>
+  <!-- Sticky Navigation -->
+  <header id="app-header" class="sticky top-0 z-40 bg-[#FAF5EE]/95 backdrop-blur-md border-b border-[#E7DCCE]"></header>
+
+  <!-- Mobile Slide-Over Navigation -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true"></div>
+
+  <!-- Main Content Mount -->
+  <main id="app-main" class="flex-1"></main>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="bg-[#3B2621] text-[#FAF5EE] mt-20"></footer>
+
+  <!-- Reusable Confirmation / Detail Modal -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#3B2621]/50 backdrop-blur-xs" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Subtle Collapsible MVP Demo Role & Scenario Helper -->
+  <div id="demo-helper" class="fixed bottom-5 left-5 z-40"></div>
+
+  <script>
+    /* ============================================================
+       1. EMBEDDED BRAND & EDITORIAL PHOTOGRAPHY ASSETS
+       ============================================================ */
+    const ASSETS = {
+      logo: "./assets/images/logo.jpg",
+      emblem: "./assets/images/emblem.jpg",
+      hero: "./assets/images/hero.jpg",
+      heroFrame1: "./assets/images/hero_frame1.jpg",
+      heroFrame2: "./assets/images/hero_frame2.jpg",
+      heroFrame3: "./assets/images/hero_frame3.jpg",
+      cake: "./assets/images/cake.jpg",
+      sourdough: "./assets/images/sourdough.jpg",
+      cupcakes: "./assets/images/cupcakes.jpg",
+      pastries: "./assets/images/pastries.jpg",
+      cookies: "./assets/images/cookies.jpg",
+      tart: "./assets/images/tart.jpg",
+      craft: "./assets/images/craft.jpg"
+    };
+
+    const PRODUCT_PRESET_IMAGES = [
+      { key: "cake", label: "Dusty Rose Celebration Cake", src: ASSETS.cake },
+      { key: "sourdough", label: "Botanical Country Sourdough", src: ASSETS.sourdough },
+      { key: "cupcakes", label: "Rosewater & Pistachio Cupcakes", src: ASSETS.cupcakes },
+      { key: "pastries", label: "Almond Croissants & Cardamom Knots", src: ASSETS.pastries },
+      { key: "cookies", label: "Brown-Butter Cookies & Shortbread", src: ASSETS.cookies },
+      { key: "tart", label: "Blackberry & Plum Frangipane Tart", src: ASSETS.tart }
+    ];
+
+    const CATEGORIES = [
+      { id: "Cakes", label: "Cakes", subtitle: "Celebration & tiered", img: ASSETS.cake },
+      { id: "Breads", label: "Breads", subtitle: "Wild-yeast & brioche", img: ASSETS.sourdough },
+      { id: "Cupcakes", label: "Cupcakes", subtitle: "Piped buttercream", img: ASSETS.cupcakes },
+      { id: "Pastries", label: "Pastries", subtitle: "Laminated & spiced", img: ASSETS.pastries },
+      { id: "Cookies", label: "Cookies", subtitle: "Small-batch biscuits", img: ASSETS.cookies },
+      { id: "Desserts", label: "Desserts", subtitle: "Tarts & patisserie", img: ASSETS.tart },
+      { id: "Special Occasion", label: "Special Occasion", subtitle: "Weddings & gifting", img: ASSETS.craft }
+    ];
+
+    /* ============================================================
+       2. INITIAL SEED DATA & STORAGE SERVICE (BACKEND-READY LAYER)
+       ============================================================ */
+    const STORAGE_KEY = "mfw_mvp_state_v1";
+
+    function createInitialState() {
+      return {
+        currentUserId: null, // null = Guest
+        users: [
+          {
+            id: "usr-admin-1",
+            role: "admin",
+            firstName: "Precious",
+            lastName: "Admin",
+            email: "admin@mbaliflourworks.demo",
+            phone: "+27 00 000 0001",
+            passwordHash: "demo_admin_2026", // MVP local demo only; production requires Argon2id/bcrypt on server
+            createdAt: "2026-11-01T08:00:00Z"
+          },
+          {
+            id: "usr-cust-1",
+            role: "customer",
+            firstName: "Thandi",
+            lastName: "Mokoena",
+            email: "customer@mbaliflourworks.demo",
+            phone: "+27 00 000 0102",
+            passwordHash: "demo_customer_2026",
+            createdAt: "2026-11-12T10:15:00Z"
+          },
+          {
+            id: "usr-seller-1",
+            role: "seller",
+            firstName: "Precious",
+            lastName: "Ruvarashe",
+            email: "precious@mbaliflourworks.demo",
+            phone: "+27 00 000 0201",
+            passwordHash: "demo_seller_2026",
+            sellerId: "sel-1",
+            createdAt: "2026-11-02T09:00:00Z"
+          },
+          {
+            id: "usr-seller-2",
+            role: "seller",
+            firstName: "Lukas",
+            lastName: "van der Merwe",
+            email: "hearth@mbaliflourworks.demo",
+            phone: "+27 00 000 0202",
+            passwordHash: "demo_seller_2026",
+            sellerId: "sel-2",
+            createdAt: "2026-11-05T07:30:00Z"
+          },
+          {
+            id: "usr-seller-3",
+            role: "seller",
+            firstName: "Amara",
+            lastName: "Ndlovu",
+            email: "velvet@mbaliflourworks.demo",
+            phone: "+27 00 000 0203",
+            passwordHash: "demo_seller_2026",
+            sellerId: "sel-3",
+            createdAt: "2026-11-09T11:20:00Z"
+          },
+          {
+            id: "usr-seller-4",
+            role: "seller",
+            firstName: "Zanele",
+            lastName: "Khumalo",
+            email: "pending@mbaliflourworks.demo",
+            phone: "+27 00 000 0204",
+            passwordHash: "demo_pending_2026",
+            sellerId: "sel-4",
+            createdAt: "2026-12-14T16:40:00Z"
+          }
+        ],
+        sellers: [
+          {
+            id: "sel-1",
+            userId: "usr-seller-1",
+            businessName: "Mbali Flour Works Studio",
+            storefrontName: "Mbali Flour Works Studio",
+            businessType: "Flagship Artisanal Cake & Patisserie Studio",
+            description: "Our founding kitchen in Centurion specializing in floral-infused celebration cakes, velvety rosewater buttercream cupcakes, and seasonal fruit tarts crafted to order.",
+            publicContact: "Collection in Centurion · Tue–Sat, 09:00–16:00",
+            location: "Centurion, Gauteng",
+            logo: ASSETS.emblem,
+            status: "approved",
+            statusNote: "Founding flagship studio approved.",
+            createdAt: "2026-11-02T09:00:00Z"
+          },
+          {
+            id: "sel-2",
+            userId: "usr-seller-2",
+            businessName: "Hearth & Grain Bakehouse",
+            storefrontName: "Hearth & Grain Bakehouse",
+            businessType: "Sourdough & Laminated Viennoiserie Bakery",
+            description: "Slow-fermented 36-hour stoneground sourdough loaves, hand-laminated almond croissants, and spiced Scandinavian cardamom knots baked fresh before dawn.",
+            publicContact: "Collection in Irene & Pretoria East · Wed–Sun",
+            location: "Irene, Centurion",
+            logo: ASSETS.sourdough,
+            status: "approved",
+            statusNote: "Verified bakery kitchen and craft quality.",
+            createdAt: "2026-11-05T07:30:00Z"
+          },
+          {
+            id: "sel-3",
+            userId: "usr-seller-3",
+            businessName: "Velvet Crumb Patisserie",
+            storefrontName: "Velvet Crumb Patisserie",
+            businessType: "Small-Batch Cookies & Gifting Patisserie",
+            description: "Nutty brown-butter cookies, botanical shortbread gift tins, and delicate tea-time bakes wrapped for thoughtful gifting and family tables.",
+            publicContact: "Collection in Midrand & Centurion · Thu–Sat",
+            location: "Midrand, Gauteng",
+            logo: ASSETS.cookies,
+            status: "approved",
+            statusNote: "Approved marketplace partner.",
+            createdAt: "2026-11-09T11:20:00Z"
+          },
+          {
+            id: "sel-4",
+            userId: "usr-seller-4",
+            businessName: "Karoo Honey & Rye",
+            storefrontName: "Karoo Honey & Rye",
+            businessType: "Heritage Grain & Honey Bakery",
+            description: "Small-batch rye loaves, raw fynbos honey tea cakes, and spiced rusks inspired by traditional South African farmhouse baking.",
+            publicContact: "Collection in Pretoria · Fri–Sun",
+            location: "Pretoria, Gauteng",
+            logo: ASSETS.craft,
+            status: "pending",
+            statusNote: "",
+            createdAt: "2026-12-14T16:40:00Z"
+          }
+        ],
+        products: [
+          {
+            id: "prd-1",
+            sellerId: "sel-1",
+            name: "Dusty Rose & Fig Celebration Cake",
+            shortDescription: "Two-tier vanilla bean sponge with blush buttercream, fresh figs & salted caramel.",
+            description: "Hand-layered Madagascar vanilla bean sponge filled with lightly whipped mascarpone cream and house-made salted caramel, finished in textured dusty-rose Swiss meringue buttercream, fresh orchard figs, and edible rose petals. Serves 14–18 guests.",
+            category: "Cakes",
+            price: 680,
+            image: ASSETS.cake,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "48 hours advance notice · Chilled collection or local delivery",
+            allergens: "Wheat (Gluten), Dairy, Eggs",
+            tags: ["Celebration", "Signature", "Floral"],
+            createdAt: "2026-12-10T08:00:00Z"
+          },
+          {
+            id: "prd-2",
+            sellerId: "sel-1",
+            name: "Rosewater & Pistachio Cupcake Box (6)",
+            shortDescription: "Velvety vanilla-rosewater cupcakes with two-tone buttercream & crushed pistachios.",
+            description: "Six tender buttermilk cupcakes delicately scented with pure rosewater and real vanilla bean, crowned with high-piped blush and cream buttercream swirls and roasted green pistachios. Presented in our signature cream ribbon box.",
+            category: "Cupcakes",
+            price: 240,
+            image: ASSETS.cupcakes,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "24 hours advance notice · Box of 6",
+            allergens: "Wheat (Gluten), Dairy, Eggs, Tree Nuts (Pistachio)",
+            tags: ["Gifting", "Bestseller", "Box of 6"],
+            createdAt: "2026-12-11T09:30:00Z"
+          },
+          {
+            id: "prd-3",
+            sellerId: "sel-2",
+            name: "Botanical Country Sourdough Boule",
+            shortDescription: "36-hour naturally leavened stoneground sourdough with crisp caramelized crust.",
+            description: "Crafted from locally milled stoneground white and whole-wheat flours, fermented slowly for 36 hours for deep aroma and an open, tender crumb. Hand-scored with a botanical wheat motif and baked on blazing hearth stones.",
+            category: "Breads",
+            price: 85,
+            image: ASSETS.sourdough,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "Baked fresh Wed–Sun mornings · 850g loaf",
+            allergens: "Wheat (Gluten)",
+            tags: ["Sourdough", "Daily Bake", "Vegan"],
+            createdAt: "2026-12-12T06:15:00Z"
+          },
+          {
+            id: "prd-4",
+            sellerId: "sel-2",
+            name: "Almond Croissant & Cardamom Knot Platter",
+            shortDescription: "Four flaky twice-baked almond croissants and four braided Swedish cardamom knots.",
+            description: "A warm morning pastry box combining hand-laminated cultured-butter croissants filled with toasted almond frangipane and freshly ground green cardamom brioche knots finished with pearl sugar.",
+            category: "Pastries",
+            price: 295,
+            image: ASSETS.pastries,
+            available: true,
+            active: true,
+            featured: true,
+            prepInfo: "Morning collection 07:30–11:00 · 8 pieces",
+            allergens: "Wheat (Gluten), Dairy, Eggs, Tree Nuts (Almonds)",
+            tags: ["Morning Bake", "Laminated", "Platter"],
+            createdAt: "2026-12-13T07:00:00Z"
+          },
+          {
+            id: "prd-5",
+            sellerId: "sel-3",
+            name: "Brown-Butter Chocolate & Rose Shortbread Box",
+            shortDescription: "Six dark-chocolate sea salt cookies paired with six rose-cardamom shortbreads.",
+            description: "Our signature dual biscuit box: deeply caramelized brown-butter cookies studded with 70% dark chocolate chunks and Maldon sea salt, alongside melt-in-the-mouth scalloped shortbread flecked with crushed rose petals.",
+            category: "Cookies",
+            price: 210,
+            image: ASSETS.cookies,
+            available: true,
+            active: true,
+            featured: false,
+            prepInfo: "Same-day or next-day collection · 12 biscuits",
+            allergens: "Wheat (Gluten), Dairy, Eggs, Soy",
+            tags: ["Tea Time", "Gift Box", "Small Batch"],
+            createdAt: "2026-12-09T14:20:00Z"
+          },
+          {
+            id: "prd-6",
+            sellerId: "sel-1",
+            name: "Blackberry & Plum Frangipane Tart",
+            shortDescription: "Fluted all-butter pastry filled with almond cream, roasted ruby plums & blackberries.",
+            description: "Crisp golden pâte sucrée shell baked with fragrant toasted-almond frangipane, fanned ruby plums, and plump blackberries that jam down in the oven. Lightly dusted with icing sugar. Serves 8–10.",
+            category: "Desserts",
+            price: 360,
+            image: ASSETS.tart,
+            available: true,
+            active: true,
+            featured: false,
+            prepInfo: "24 hours advance notice · 24cm tart",
+            allergens: "Wheat (Gluten), Dairy, Eggs, Tree Nuts (Almonds)",
+            tags: ["Seasonal", "Dinner Party", "Fruit Tart"],
+            createdAt: "2026-12-14T10:00:00Z"
+          },
+          {
+            id: "prd-7",
+            sellerId: "sel-3",
+            name: "Artisan Bridal & Celebration Tasting Box",
+            shortDescription: "Curated miniature cake & patisserie tasting selection for intimate gatherings.",
+            description: "Designed for milestone celebrations, bridal showers, and bespoke cake consultations. Includes four mini cake pairings, rose shortbreads, and handmade caramel sauces neatly presented in keepsake packaging.",
+            category: "Special Occasion",
+            price: 490,
+            image: ASSETS.craft,
+            available: true,
+            active: true,
+            featured: false,
+            prepInfo: "72 hours advance notice · Serves 6–8",
+            allergens: "Wheat (Gluten), Dairy, Eggs, Tree Nuts",
+            tags: ["Events", "Bespoke", "Gifting"],
+            createdAt: "2026-12-08T12:00:00Z"
+          }
+        ],
+        cart: [], // { productId, quantity }
+        orders: [
+          {
+            id: "MFW-2026-1001",
+            customerId: "usr-cust-1",
+            customerName: "Thandi Mokoena",
+            customerEmail: "customer@mbaliflourworks.demo",
+            customerPhone: "+27 00 000 0102",
+            createdAt: "2026-12-10T11:30:00Z",
+            status: "Demo Order Placed (Payment Pending Integration)",
+            sellerGroups: [
+              {
+                sellerId: "sel-1",
+                sellerName: "Mbali Flour Works Studio",
+                fulfillment: "collection",
+                address: "",
+                subtotal: 240,
+                items: [
+                  { productId: "prd-2", name: "Rosewater & Pistachio Cupcake Box (6)", price: 240, quantity: 1 }
+                ]
+              }
+            ],
+            total: 240
+          }
+        ],
+        activityLog: [
+          { id: "act-1", timestamp: "2026-12-14T16:40:00Z", actor: "Zanele Khumalo", type: "seller_applied", message: "Submitted seller registration for Karoo Honey & Rye (Pending Review)." },
+          { id: "act-2", timestamp: "2026-12-14T10:00:00Z", actor: "Precious Ruvarashe", type: "product_created", message: "Published Blackberry & Plum Frangipane Tart under Mbali Flour Works Studio." },
+          { id: "act-3", timestamp: "2026-12-10T11:30:00Z", actor: "Thandi Mokoena", type: "order_placed", message: "Placed demo order MFW-2026-1001 (R 240.00)." },
+          { id: "act-4", timestamp: "2026-11-09T12:00:00Z", actor: "Admin", type: "seller_approved", message: "Approved seller storefront Velvet Crumb Patisserie." }
+        ]
+      };
+    }
+
+    const DataService = {
+      state: null,
+      init() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.products)) {
+              this.state = parsed;
+              return;
+            }
+          }
+        } catch (e) { /* sandbox storage fallback */ }
+        this.state = createInitialState();
+        this.save();
+      },
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } catch (e) { /* ignore quota/sandbox errors */ }
+      },
+      reset() {
+        this.state = createInitialState();
+        this.save();
+      },
+      log(actor, type, message) {
+        this.state.activityLog.unshift({
+          id: "act-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          timestamp: new Date().toISOString(),
+          actor,
+          type,
+          message
+        });
+        if (this.state.activityLog.length > 60) this.state.activityLog.pop();
+      },
+      getCurrentUser() {
+        if (!this.state.currentUserId) return null;
+        return this.state.users.find(u => u.id === this.state.currentUserId) || null;
+      },
+      getSellerById(id) {
+        return this.state.sellers.find(s => s.id === id) || null;
+      },
+      getSellerForUser(user) {
+        if (!user || user.role !== "seller") return null;
+        return this.state.sellers.find(s => s.id === user.sellerId || s.userId === user.id) || null;
+      },
+      getPublicProducts() {
+        const approvedIds = new Set(this.state.sellers.filter(s => s.status === "approved").map(s => s.id));
+        return this.state.products.filter(p => p.active && p.available && approvedIds.has(p.sellerId));
+      },
+      getApprovedSellers() {
+        return this.state.sellers.filter(s => s.status === "approved");
+      }
+    };
+
+    /* ============================================================
+       3. UI STATE & ROUTER
+       ============================================================ */
+    const UI = {
+      route: "home",
+      routeParam: null,
+      authTab: "login", // login | register | forgot | reset
+      resetTargetEmail: "",
+      accountTab: "profile", // profile | orders | security
+      sellerTab: "overview", // overview | products | form | storefront | orders | settings
+      editingProductId: null,
+      adminTab: "overview", // overview | applications | sellers | customers | products | activity
+      shopFilters: {
+        search: "",
+        category: "All",
+        sellerId: "All",
+        minPrice: "",
+        maxPrice: "",
+        sort: "featured",
+        mobileFiltersOpen: false
+      },
+      storefrontFilters: {
+        search: "",
+        category: "All"
+      },
+      customHeroVideoUrl: null,
+      customHeroPosterUrl: null,
+      heroScrollActive: false,
+      heroManualPause: false,
+      heroIntroStarted: false,
+      heroIntroCompleted: false,
+      flourSprinkleFired: false,
+      demoHelperOpen: false,
+      checkoutFulfillment: {}, // sellerId -> 'collection' | 'delivery'
+      lastOrderId: null
+    };
+
+    function formatZAR(amount) {
+      const n = Number(amount) || 0;
+      return "R " + n.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
+      } catch (e) { return iso; }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = {
+        success: "bg-[#3B2621] text-[#FAF5EE] border-[#C68B59]",
+        error: "bg-[#7A3E48] text-white border-[#D48C94]",
+        info: "bg-white text-[#3B2621] border-[#E7DCCE]"
+      };
+      el.className = `toast-item pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg text-sm ${colors[type] || colors.info}`;
+      el.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>
+        <button type="button" class="opacity-70 hover:opacity-100 text-xs font-semibold" aria-label="Dismiss">✕</button>`;
+      el.querySelector("button").addEventListener("click", () => el.remove());
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 4200);
+    }
+
+    function openModal(htmlContent) {
+      const modal = document.getElementById("app-modal");
+      modal.innerHTML = `<div class="bg-white rounded-2xl border border-[#E7DCCE] shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative">${htmlContent}</div>`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("app-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modal.innerHTML = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeMobileMenu();
+      }
+    });
+
+    function navigate(route, param = null) {
+      UI.route = route;
+      UI.routeParam = param;
+      closeMobileMenu();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       4. CART & ROLE HELPERS
+       ============================================================ */
+    function getCartCount() {
+      return DataService.state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function addToCart(productId, qty = 1) {
+      const product = DataService.state.products.find(p => p.id === productId);
+      const seller = product ? DataService.getSellerById(product.sellerId) : null;
+      if (!product || !product.active || !product.available || !seller || seller.status !== "approved") {
+        showToast("This item is currently unavailable for purchase.", "error");
+        return;
+      }
+      const existing = DataService.state.cart.find(c => c.productId === productId);
+      if (existing) {
+        existing.quantity += Math.max(1, Number(qty) || 1);
+      } else {
+        DataService.state.cart.push({ productId, quantity: Math.max(1, Number(qty) || 1) });
+      }
+      DataService.save();
+      renderHeader();
+      if (UI.route === "cart" || UI.route === "checkout") renderMain();
+      showToast(`Added "${product.name}" to your basket.`, "success");
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = DataService.state.cart.find(c => c.productId === productId);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        DataService.state.cart = DataService.state.cart.filter(c => c.productId !== productId);
+      }
+      DataService.save();
+      renderApp();
+    }
+
+    function removeFromCart(productId) {
+      DataService.state.cart = DataService.state.cart.filter(c => c.productId !== productId);
+      DataService.save();
+      renderApp();
+      showToast("Item removed from basket.", "info");
+    }
+
+    function getCartGroupedBySeller() {
+      const groups = {};
+      DataService.state.cart.forEach(entry => {
+        const product = DataService.state.products.find(p => p.id === entry.productId);
+        if (!product) return;
+        const seller = DataService.getSellerById(product.sellerId);
+        if (!seller) return;
+        if (!groups[seller.id]) {
+          groups[seller.id] = { seller, items: [], subtotal: 0 };
+        }
+        const lineTotal = product.price * entry.quantity;
+        groups[seller.id].items.push({ product, quantity: entry.quantity, lineTotal });
+        groups[seller.id].subtotal += lineTotal;
+      });
+      return Object.values(groups);
+    }
+
+    function logoutUser() {
+      DataService.state.currentUserId = null;
+      DataService.save();
+      showToast("You have been signed out.", "info");
+      navigate("home");
+    }
+
+    function quickSwitchRole(userId) {
+      DataService.state.currentUserId = userId;
+      DataService.save();
+      UI.demoHelperOpen = false;
+      const user = DataService.getCurrentUser();
+      if (!user) {
+        showToast("Switched to Guest Visitor view.", "info");
+        navigate("home");
+      } else if (user.role === "admin") {
+        showToast("Signed in as Administrator (Demo).", "success");
+        navigate("admin");
+      } else if (user.role === "seller") {
+        const seller = DataService.getSellerForUser(user);
+        showToast(`Signed in as ${seller ? seller.storefrontName : user.firstName} (${seller ? seller.status : "seller"}).`, "success");
+        navigate(seller && seller.status === "approved" ? "seller-dashboard" : "seller-status");
+      } else {
+        showToast(`Signed in as Customer ${user.firstName}.`, "success");
+        navigate("account");
+      }
+    }
+
+    /* ============================================================
+       5. SCROLL-TRIGGERED HERO VIDEO / MOTION CONTROLLER
+       ============================================================ */
+    let heroInteractionBound = false;
+    let flourAnimId = null;
+    let heroTimers = [];
+
+    function clearHeroTimers() {
+      heroTimers.forEach(id => clearTimeout(id));
+      heroTimers = [];
+    }
+
+    function triggerFlourSprinkleShower() {
+      if (UI.flourSprinkleFired) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      UI.flourSprinkleFired = true;
+
+      const canvas = document.getElementById("flour-sprinkle-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove("hidden");
+
+      const particles = [];
+      const count = Math.min(110, Math.max(55, Math.floor(window.innerWidth / 12)));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.65),
+          y: 40 + Math.random() * 140,
+          r: 1.5 + Math.random() * 3.2,
+          vx: (Math.random() - 0.5) * 1.9,
+          vy: 2.8 + Math.random() * 3.6,
+          alpha: 0.5 + Math.random() * 0.48,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.035 + Math.random() * 0.04
+        });
+      }
+
+      const startTime = performance.now();
+      const duration = 2000;
+
+      if (flourAnimId) cancelAnimationFrame(flourAnimId);
+      function step(now) {
+        const elapsed = now - startTime;
+        const fadeOut = elapsed > duration - 650 ? Math.max(0, (duration - elapsed) / 650) : 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.wobble += p.wobbleSpeed;
+          p.x += p.vx + Math.sin(p.wobble) * 0.6;
+          p.y += p.vy;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 245, 238, ${(p.alpha * fadeOut).toFixed(3)})`;
+          ctx.shadowColor = "rgba(198, 139, 89, 0.25)";
+          ctx.shadowBlur = 4;
+          ctx.fill();
+        }
+
+        if (elapsed < duration) {
+          flourAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add("hidden");
+          flourAnimId = null;
+        }
+      }
+      flourAnimId = requestAnimationFrame(step);
+    }
+
+    function setHeroRestingInitialFrame() {
+      const f1 = document.getElementById("hero-frame-1");
+      const f2 = document.getElementById("hero-frame-2");
+      const f3 = document.getElementById("hero-frame-3");
+      const hint = document.getElementById("hero-scroll-hint");
+      if (f1) { f1.style.opacity = "1"; f1.style.transform = "scale(1)"; }
+      if (f2) { f2.style.opacity = "0"; f2.style.transform = "scale(1)"; }
+      if (f3) { f3.style.opacity = "0"; f3.style.transform = "scale(1)"; }
+      if (hint) { hint.style.opacity = "0"; }
+    }
+
+    function runOneShotHeroSequence() {
+      if (UI.route !== "home" || UI.heroIntroStarted || UI.heroIntroCompleted) return;
+      const f1 = document.getElementById("hero-frame-1");
+      const f2 = document.getElementById("hero-frame-2");
+      const f3 = document.getElementById("hero-frame-3");
+      const hint = document.getElementById("hero-scroll-hint");
+      if (!f1 || !f2 || !f3) return;
+
+      UI.heroIntroStarted = true;
+      if (hint) hint.style.opacity = "0";
+      clearHeroTimers();
+
+      // Beat 1 (0ms): Quick snap to Frame 2 (baking & reaching into flour)
+      f2.style.opacity = "1";
+      f2.style.transform = "scale(1.02)";
+
+      // Beat 2 (480ms): Quick snap to Frame 3 (Mbali tossing flour!) + crisp flour sprinkle shower
+      heroTimers.push(setTimeout(() => {
+        const curF3 = document.getElementById("hero-frame-3");
+        const curF2 = document.getElementById("hero-frame-2");
+        if (curF3) {
+          curF3.style.opacity = "1";
+          curF3.style.transform = "scale(1.035)";
+        }
+        if (curF2) curF2.style.opacity = "0";
+        triggerFlourSprinkleShower();
+      }, 480));
+
+      // Beat 3 (1550ms): Smoothly return and lock permanently on Frame 1 (initial image, zero motion)
+      heroTimers.push(setTimeout(() => {
+        UI.heroIntroCompleted = true;
+        setHeroRestingInitialFrame();
+      }, 1550));
+    }
+
+    function setupHeroScrollExperience() {
+      const frame = document.getElementById("hero-media-frame");
+      if (!frame) return;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reducedMotion || UI.heroIntroCompleted) {
+        UI.heroIntroCompleted = true;
+        setHeroRestingInitialFrame();
+        return;
+      }
+
+      if (!heroInteractionBound) {
+        const onFirstInteraction = (e) => {
+          if (UI.route !== "home" || UI.heroIntroStarted || UI.heroIntroCompleted) return;
+          if (e.type === "keydown" && !["ArrowDown", "PageDown", "Space", " "].includes(e.key)) return;
+          runOneShotHeroSequence();
+        };
+        window.addEventListener("wheel", onFirstInteraction, { passive: true });
+        window.addEventListener("scroll", onFirstInteraction, { passive: true });
+        window.addEventListener("touchstart", onFirstInteraction, { passive: true });
+        window.addEventListener("pointerdown", onFirstInteraction, { passive: true });
+        window.addEventListener("keydown", onFirstInteraction, { passive: true });
+        heroInteractionBound = true;
+      }
+    }
+
+    function openHeroMediaUploader() {
+      openModal(`
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Hero Media Asset</p>
+            <h3 class="font-serif-brand text-2xl text-cocoa mt-1">Load Your Animated Bakery Video</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-muted hover:text-cocoa p-1" aria-label="Close">✕</button>
+        </div>
+        <p class="text-sm text-muted leading-relaxed mb-4">
+          To preserve authentic facial identity, Mbali Flour Works never substitutes stock video for your family. Upload your locally supplied MP4/WebM animated video (or family poster photo) to preview the exact scroll-triggered hero transition right here.
+        </p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Local Video File (.mp4 or .webm, max 50MB)</label>
+            <input type="file" id="hero-video-input" accept="video/mp4,video/webm" class="mfw-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Optional Static Poster Photo (.jpg, .png, .webp)</label>
+            <input type="file" id="hero-poster-input" accept="image/jpeg,image/png,image/webp" class="mfw-input text-sm" />
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            ${UI.customHeroVideoUrl || UI.customHeroPosterUrl ? `<button type="button" onclick="clearHeroCustomMedia()" class="text-xs text-berry underline">Reset to Default Editorial Poster</button>` : `<span></span>`}
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="btn-secondary px-4 py-2 text-sm">Cancel</button>
+              <button type="button" onclick="applyHeroCustomMedia()" class="btn-primary px-5 py-2 text-sm">Apply to Hero</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function applyHeroCustomMedia() {
+      const vidInput = document.getElementById("hero-video-input");
+      const imgInput = document.getElementById("hero-poster-input");
+      let updated = false;
+      if (vidInput && vidInput.files && vidInput.files[0]) {
+        const f = vidInput.files[0];
+        if (!["video/mp4", "video/webm"].includes(f.type)) {
+          showToast("Please select a valid MP4 or WebM video file.", "error");
+          return;
+        }
+        UI.customHeroVideoUrl = URL.createObjectURL(f);
+        updated = true;
+      }
+      if (imgInput && imgInput.files && imgInput.files[0]) {
+        const f = imgInput.files[0];
+        if (!f.type.startsWith("image/")) {
+          showToast("Please select a valid image file.", "error");
+          return;
+        }
+        UI.customHeroPosterUrl = URL.createObjectURL(f);
+        updated = true;
+      }
+      if (!updated) {
+        showToast("Choose a video or poster image first.", "info");
+        return;
+      }
+      closeModal();
+      renderMain();
+      showToast("Custom hero media loaded. Scroll down to activate playback.", "success");
+    }
+
+    function clearHeroCustomMedia() {
+      UI.customHeroVideoUrl = null;
+      UI.customHeroPosterUrl = null;
+      closeModal();
+      renderMain();
+      showToast("Restored default editorial hero poster.", "info");
+    }
+
+    /* ============================================================
+       6. SHARED UI COMPONENTS (NAVBAR, PRODUCT CARD, SELLER CARD, FOOTER)
+       ============================================================ */
+    function renderHeader() {
+      const user = DataService.getCurrentUser();
+      const cartCount = getCartCount();
+      const navItems = [
+        { id: "home", label: "Home" },
+        { id: "shop", label: "Shop" },
+        { id: "sellers", label: "Explore Sellers" },
+        { id: "about", label: "About" },
+        { id: "contact", label: "Contact" }
+      ];
+
+      let roleBtn = `<button type="button" onclick="navigate('auth')" class="btn-secondary px-4 py-1.5 text-sm inline-flex items-center gap-1.5">
+        <i data-lucide="user" class="w-4 h-4"></i><span>Sign In</span>
+      </button>`;
+
+      if (user) {
+        if (user.role === "admin") {
+          roleBtn = `<button type="button" onclick="navigate('admin')" class="btn-cocoa px-4 py-1.5 text-sm inline-flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#D48C94]"></i><span>Admin Console</span>
+          </button>`;
+        } else if (user.role === "seller") {
+          const seller = DataService.getSellerForUser(user);
+          const target = seller && seller.status === "approved" ? "seller-dashboard" : "seller-status";
+          roleBtn = `<button type="button" onclick="navigate('${target}')" class="btn-secondary px-4 py-1.5 text-sm inline-flex items-center gap-1.5 border-[#C68B59]">
+            <i data-lucide="store" class="w-4 h-4 text-[#C68B59]"></i><span>Seller Hub</span>
+          </button>`;
+        } else {
+          roleBtn = `<button type="button" onclick="navigate('account')" class="btn-secondary px-4 py-1.5 text-sm inline-flex items-center gap-1.5">
+            <i data-lucide="user-check" class="w-4 h-4 text-[#7A3E48]"></i><span>${escapeHtml(user.firstName)}</span>
+          </button>`;
+        }
+      }
+
+      document.getElementById("app-header").innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+          <button type="button" onclick="navigate('home')" class="flex items-center gap-3 text-left group shrink-0">
+            <img src="${ASSETS.emblem}" alt="Mbali Flour Works Flower and Wheat Emblem" class="w-11 h-11 rounded-full object-cover border border-[#E7DCCE]" />
+            <div class="leading-tight">
+              <span class="font-serif-brand text-lg sm:text-xl font-semibold tracking-tight text-cocoa block">Mbali</span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-muted block -mt-0.5">Flour Works</span>
+            </div>
+          </button>
+
+          <nav class="hidden md:flex items-center gap-7" aria-label="Main navigation">
+            ${navItems.map(item => `
+              <button type="button" onclick="navigate('${item.id}')"
+                class="text-sm font-medium transition-colors py-1 border-b-2 ${UI.route === item.id ? "text-[#7A3E48] border-[#C68B59]" : "text-[#3B2621]/80 border-transparent hover:text-[#3B2621]"}">
+                ${item.label}
+              </button>
+            `).join("")}
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button type="button" onclick="openQuickSearch()" class="p-2 rounded-full text-cocoa hover:bg-[#F3EAE0] transition-colors" aria-label="Search marketplace">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+            <div class="hidden sm:block">${roleBtn}</div>
+            <button type="button" onclick="navigate('cart')" class="relative p-2 rounded-full text-cocoa hover:bg-[#F3EAE0] transition-colors" aria-label="Shopping cart">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              ${cartCount > 0 ? `<span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7A3E48] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ""}
+            </button>
+            <button type="button" onclick="openMobileMenu()" class="md:hidden p-2 rounded-full text-cocoa hover:bg-[#F3EAE0]" aria-label="Open menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMobileMenu() {
+      const drawer = document.getElementById("mobile-nav-drawer");
+      const user = DataService.getCurrentUser();
+      drawer.classList.remove("hidden");
+      drawer.setAttribute("aria-hidden", "false");
+      drawer.innerHTML = `
+        <div class="absolute inset-0 bg-[#3B2621]/45 backdrop-blur-xs" onclick="closeMobileMenu()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-72 bg-[#FAF5EE] border-l border-[#E7DCCE] p-6 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="flex items-center justify-between pb-4 border-b border-[#E7DCCE]">
+              <span class="font-serif-brand text-lg text-cocoa font-semibold">Mbali Flour Works</span>
+              <button type="button" onclick="closeMobileMenu()" class="p-1 text-muted hover:text-cocoa" aria-label="Close menu">✕</button>
+            </div>
+            <div class="flex flex-col gap-2 mt-5">
+              ${["home", "shop", "sellers", "about", "contact"].map(r => `
+                <button type="button" onclick="navigate('${r}')" class="text-left px-3 py-2.5 rounded-lg text-sm font-medium ${UI.route === r ? "bg-[#F3EAE0] text-[#7A3E48]" : "text-cocoa hover:bg-[#F3EAE0]/70"}">
+                  ${r === "sellers" ? "Explore Sellers" : r.charAt(0).toUpperCase() + r.slice(1)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-[#E7DCCE]">
+            ${user ? `
+              <button type="button" onclick="navigate('${user.role === "admin" ? "admin" : user.role === "seller" ? (DataService.getSellerForUser(user)?.status === "approved" ? "seller-dashboard" : "seller-status") : "account"}')" class="btn-primary w-full py-2.5 text-sm">
+                My ${user.role === "admin" ? "Admin Console" : user.role === "seller" ? "Seller Hub" : "Account"}
+              </button>
+              <button type="button" onclick="logoutUser()" class="btn-secondary w-full py-2 text-sm">Sign Out</button>
+            ` : `
+              <button type="button" onclick="navigate('auth')" class="btn-primary w-full py-2.5 text-sm">Sign In / Register</button>
+              <button type="button" onclick="navigate('seller-apply')" class="btn-secondary w-full py-2 text-sm">Become a Seller</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById("mobile-nav-drawer");
+      drawer.classList.add("hidden");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function openQuickSearch() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-brand text-xl text-cocoa">Search the Marketplace</h3>
+          <button type="button" onclick="closeModal()" class="text-muted hover:text-cocoa">✕</button>
+        </div>
+        <form onsubmit="submitQuickSearch(event)" class="flex gap-2">
+          <input type="text" id="quick-search-input" value="${escapeHtml(UI.shopFilters.search)}" placeholder="Try 'sourdough', 'rosewater', 'cake', 'tart'..." class="mfw-input flex-1" autofocus />
+          <button type="submit" class="btn-primary px-5 py-2 text-sm">Search</button>
+        </form>
+        <div class="mt-4 flex flex-wrap gap-2">
+          ${["Cakes", "Breads", "Cupcakes", "Pastries", "Cookies", "Desserts"].map(cat => `
+            <button type="button" onclick="closeModal(); goToCategory('${cat}')" class="text-xs px-3 py-1.5 rounded-full bg-[#F3EAE0] text-cocoa hover:bg-[#D48C94]/25 transition-colors">${cat}</button>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function submitQuickSearch(e) {
+      e.preventDefault();
+      const val = document.getElementById("quick-search-input")?.value || "";
+      UI.shopFilters.search = val.trim();
+      closeModal();
+      navigate("shop");
+    }
+
+    function goToCategory(cat) {
+      UI.shopFilters.category = cat;
+      navigate("shop");
+    }
+
+    function renderProductCard(product) {
+      const seller = DataService.getSellerById(product.sellerId);
+      const isAvail = product.active && product.available && seller && seller.status === "approved";
+      return `
+        <article class="editorial-card overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3EAE0] cursor-pointer" onclick="navigate('product', '${product.id}')">
+            <img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover zoom-img" loading="lazy" />
+            <span class="absolute top-3 left-3 badge bg-[#FAF5EE]/95 text-[#3B2621] backdrop-blur-xs shadow-xs">${escapeHtml(product.category)}</span>
+            ${!isAvail ? `<span class="absolute top-3 right-3 badge badge-suspended">Unavailable</span>` : ""}
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              ${seller ? `
+                <button type="button" onclick="navigate('seller', '${seller.id}')" class="inline-flex items-center gap-2 mb-2.5 group text-left">
+                  <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-6 h-6 rounded-full object-cover border border-[#E7DCCE]" />
+                  <span class="text-xs font-medium text-muted group-hover:text-[#7A3E48] transition-colors">${escapeHtml(seller.storefrontName)}</span>
+                </button>
+              ` : ""}
+              <h3 class="font-serif-brand text-lg text-cocoa leading-snug cursor-pointer hover:text-[#7A3E48] transition-colors" onclick="navigate('product', '${product.id}')">${escapeHtml(product.name)}</h3>
+              <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(product.shortDescription || product.description)}</p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-[#F3EAE0] flex items-center justify-between gap-2">
+              <div>
+                <span class="text-base font-semibold text-cocoa block">${formatZAR(product.price)}</span>
+                <span class="text-[11px] ${isAvail ? "text-[#225E36]" : "text-muted"}">${isAvail ? "Available to order" : "Currently unavailable"}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="navigate('product', '${product.id}')" class="btn-secondary px-3 py-1.5 text-xs">View</button>
+                <button type="button" onclick="addToCart('${product.id}', 1)" ${!isAvail ? "disabled" : ""} class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSellerCard(seller) {
+      const count = DataService.getPublicProducts().filter(p => p.sellerId === seller.id).length;
+      return `
+        <article class="editorial-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-14 h-14 rounded-full object-cover border-2 border-[#E7DCCE]" />
+              <div>
+                <h3 class="font-serif-brand text-lg text-cocoa leading-tight">${escapeHtml(seller.storefrontName)}</h3>
+                <p class="text-xs text-caramel font-medium mt-0.5">${escapeHtml(seller.businessType)}</p>
+              </div>
+            </div>
+            <p class="text-sm text-muted leading-relaxed line-clamp-3">${escapeHtml(seller.description)}</p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-[#F3EAE0] flex items-center justify-between">
+            <span class="text-xs text-muted">${count} active ${count === 1 ? "bake" : "bakes"} · ${escapeHtml(seller.location || "South Africa")}</span>
+            <button type="button" onclick="navigate('seller', '${seller.id}')" class="text-xs font-semibold text-berry hover:underline inline-flex items-center gap-1">
+              <span>Visit Storefront</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFooter() {
+      document.getElementById("app-footer").innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+            <div class="md:col-span-1">
+              <div class="flex items-center gap-3 mb-4">
+                <img src="${ASSETS.emblem}" alt="Mbali Flour Works Emblem" class="w-11 h-11 rounded-full object-cover border border-[#C68B59]/40" />
+                <div>
+                  <span class="font-serif-brand text-xl block text-[#FAF5EE]">Mbali</span>
+                  <span class="text-[10px] uppercase tracking-[0.22em] text-[#D48C94] block">Flour Works</span>
+                </div>
+              </div>
+              <p class="text-xs text-[#FAF5EE]/75 leading-relaxed">
+                A curated South African artisanal bakery house and multi-vendor marketplace uniting independent bakers under one warm standard of craft.
+              </p>
+            </div>
+            <div>
+              <h4 class="text-xs uppercase tracking-widest text-[#C68B59] font-semibold mb-3">Marketplace</h4>
+              <ul class="space-y-2 text-sm text-[#FAF5EE]/80">
+                <li><button type="button" onclick="navigate('shop')" class="hover:text-white">Shop All Bakes</button></li>
+                <li><button type="button" onclick="navigate('sellers')" class="hover:text-white">Explore Sellers</button></li>
+                <li><button type="button" onclick="navigate('about')" class="hover:text-white">Our Story</button></li>
+                <li><button type="button" onclick="navigate('contact')" class="hover:text-white">Contact</button></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-xs uppercase tracking-widest text-[#C68B59] font-semibold mb-3">Accounts</h4>
+              <ul class="space-y-2 text-sm text-[#FAF5EE]/80">
+                <li><button type="button" onclick="navigate('auth')" class="hover:text-white">Customer Sign In</button></li>
+                <li><button type="button" onclick="navigate('seller-apply')" class="hover:text-white">Apply as a Seller</button></li>
+                <li><button type="button" onclick="navigate('cart')" class="hover:text-white">Shopping Basket</button></li>
+                <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-white">Privacy & POPIA Policy</button></li>
+                <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-white">Marketplace Terms</button></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-xs uppercase tracking-widest text-[#C68B59] font-semibold mb-3">Contact Placeholders</h4>
+              <ul class="space-y-2 text-xs text-[#FAF5EE]/75">
+                <li>Email: [hello@mbaliflourworks.example]</li>
+                <li>Studio: [Centurion, Gauteng, South Africa]</li>
+                <li>Instagram: [@mbaliflourworks.placeholder]</li>
+                <li>Hours: [Tue–Sat · 08:00–16:00]</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#FAF5EE]/60">
+            <p>© 2026 Mbali Flour Works. Artisanal Bakery Marketplace MVP.</p>
+            <p>UI-First MVP Demonstration · Backend Auth & Payment Integration Pending</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPolicyModal(kind) {
+      const title = kind === "privacy" ? "Privacy & POPIA Notice (MVP Placeholder)" : "Marketplace Terms & Seller Standards (MVP Placeholder)";
+      const body = kind === "privacy"
+        ? "Mbali Flour Works respects your privacy under South Africa's Protection of Personal Information Act (POPIA). In this UI-first MVP demonstration, data is stored locally in your browser session only. Production deployment will enforce encrypted server-side storage, explicit consent records, and data export/deletion workflows."
+        : "Every independent baker on Mbali Flour Works is manually reviewed and approved by an administrator before publishing products. Because orders may span multiple bakers, collection and delivery options are confirmed per seller.";
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-brand text-xl text-cocoa">${title}</h3>
+          <button type="button" onclick="closeModal()" class="text-muted hover:text-cocoa">✕</button>
+        </div>
+        <p class="text-sm text-muted leading-relaxed mb-5">${body}</p>
+        <div class="text-right"><button type="button" onclick="closeModal()" class="btn-primary px-5 py-2 text-sm">Understood</button></div>
+      `);
+    }
+
+    /* ============================================================
+       7. PUBLIC PAGES (HOME, SHOP, PRODUCT, SELLERS, ABOUT, CONTACT)
+       ============================================================ */
+    function renderHome() {
+      const publicProducts = DataService.getPublicProducts();
+      const featured = publicProducts.filter(p => p.featured).slice(0, 4);
+      const displayFeatured = featured.length ? featured : publicProducts.slice(0, 4);
+      const approvedSellers = DataService.getApprovedSellers();
+      const posterSrc = UI.customHeroPosterUrl || ASSETS.hero;
+
+      return `
+        <!-- A. HERO WITH SCROLL-TRIGGERED VIDEO EXPERIENCE -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-5 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EAE0] border border-[#E7DCCE] text-xs font-medium text-cocoa">
+                <span class="w-2 h-2 rounded-full bg-[#D48C94]"></span>
+                <span>Curated Artisanal Bakery Marketplace</span>
+              </div>
+              <h1 class="font-serif-brand text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] text-cocoa tracking-tight">
+                Made with care.<br/><span class="italic text-[#7A3E48]">Shared with love.</span>
+              </h1>
+              <p class="text-base text-muted leading-relaxed max-w-md">
+                Discover hand-crafted celebration cakes, slow-fermented sourdough, and small-batch patisserie from independent bakers curated under the house of Mbali Flour Works.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="navigate('shop')" class="btn-primary px-7 py-3 text-sm inline-flex items-center gap-2">
+                  <span>Shop Now</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="document.getElementById('brand-intro-section')?.scrollIntoView({behavior:'smooth'})" class="btn-secondary px-6 py-3 text-sm">
+                  Explore the Bakery
+                </button>
+              </div>
+              <div class="pt-3 flex items-center gap-6 text-xs text-muted border-t border-[#E7DCCE]">
+                <div><strong class="text-cocoa font-semibold block text-sm">${approvedSellers.length} Curated Bakers</strong>Vetted & approved</div>
+                <div><strong class="text-cocoa font-semibold block text-sm">${publicProducts.length} Fresh Bakes</strong>Made to order</div>
+                <div><strong class="text-cocoa font-semibold block text-sm">100% Artisanal</strong>Small-batch craft</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div id="hero-media-frame" class="hero-media-frame aspect-[16/10] sm:aspect-[16/9]">
+                <img id="hero-frame-1" src="${ASSETS.heroFrame1}" alt="Precious and Mbali welcoming you to Mbali Flour Works" class="absolute inset-0 w-full h-full object-cover transition-all duration-300 ease-out" />
+                <img id="hero-frame-2" src="${ASSETS.heroFrame2}" alt="Precious frosting a dusty-rose cake while Mbali reaches playfully for flour" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-200 ease-out" />
+                <img id="hero-frame-3" src="${ASSETS.heroFrame3}" alt="Mbali joyfully tossing flour into the sunlit air as Precious laughs beside her" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-200 ease-out" />
+                <div id="hero-scroll-hint" class="absolute inset-x-0 bottom-3.5 px-5 flex items-center justify-start transition-opacity duration-300 pointer-events-none" style="opacity: ${UI.heroIntroCompleted ? "0" : "1"};">
+                  <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-[#FAF5EE]/90 text-[#3B2621] shadow-xs">Scroll or tap to explore</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. BRAND INTRODUCTION -->
+        <section id="brand-intro-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center relative overflow-hidden">
+          <img src="${ASSETS.logo}" alt="" aria-hidden="true" class="pointer-events-none select-none opacity-[0.07] w-80 h-80 object-contain mx-auto absolute inset-0 m-auto" />
+          <div class="caramel-rule mb-12"></div>
+          <p class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold mb-3">The House of Mbali Flour Works</p>
+          <h2 class="font-serif-brand text-3xl sm:text-4xl text-cocoa leading-snug max-w-3xl mx-auto">
+            Where independent bakers bring warmth, flour, and heirloom craft to your table.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl mx-auto mt-4">
+            Named after <em>Mbali</em> and <em>Ruva</em>—flower—Mbali Flour Works began as a family kitchen rooted in beauty and hospitality. Today, it is both our flagship baking studio and a thoughtfully curated marketplace where approved local bakers share their finest work under one trusted roof.
+          </p>
+          <div class="caramel-rule mt-12"></div>
+        </section>
+
+        <!-- C. FEATURED PRODUCTS (BREAKER TARGET FOR HERO TRANSITION) -->
+        <div id="featured-bakes-breaker" class="h-1"></div>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Fresh From the Oven</p>
+              <h2 class="font-serif-brand text-3xl text-cocoa mt-1">Featured Bakes</h2>
+            </div>
+            <button type="button" onclick="navigate('shop')" class="text-sm font-semibold text-berry hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+              <span>Browse Full Catalogue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${displayFeatured.map(renderProductCard).join("")}
+          </div>
+        </section>
+
+        <!-- D. BROWSE BY CATEGORY -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="mb-8">
+            <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Curated Collections</p>
+            <h2 class="font-serif-brand text-3xl text-cocoa mt-1">Browse by Category</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+            ${CATEGORIES.map(c => `
+              <button type="button" onclick="goToCategory('${c.id}')" class="editorial-card overflow-hidden text-left group">
+                <div class="aspect-square overflow-hidden bg-[#F3EAE0]">
+                  <img src="${c.img}" alt="${c.label}" class="w-full h-full object-cover zoom-img" loading="lazy" />
+                </div>
+                <div class="p-3">
+                  <span class="font-serif-brand text-sm font-semibold text-cocoa group-hover:text-[#7A3E48] block">${c.label}</span>
+                  <span class="text-[11px] text-muted block mt-0.5">${c.subtitle}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- E. DISCOVER OUR SELLERS -->
+        <section class="bg-[#F3EAE0]/70 border-y border-[#E7DCCE] py-16 mt-6">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Independent Artisans</p>
+                <h2 class="font-serif-brand text-3xl text-cocoa mt-1">Discover Our Bakers</h2>
+              </div>
+              <button type="button" onclick="navigate('sellers')" class="text-sm font-semibold text-berry hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+                <span>View All Storefronts</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${approvedSellers.slice(0, 3).map(renderSellerCard).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- F & G. ARTISAN SPOTLIGHT & BRAND STORYTELLING -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-[#E7DCCE] rounded-3xl p-6 sm:p-10 shadow-sm">
+            <div class="lg:col-span-6">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#F3EAE0]">
+                <img src="${ASSETS.craft}" alt="Artisan baker dusting flour onto hand-shaped pastry dough" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-5">
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Artisan Spotlight</p>
+              <h2 class="font-serif-brand text-3xl sm:text-4xl text-cocoa leading-tight">
+                Real hands. Honest ingredients. Every seller approved by hand.
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                Unlike open mass-market listings, every baker on Mbali Flour Works applies individually and is reviewed by our editorial team before opening their storefront. You always know whose kitchen prepared your cake, loaf, or gift box.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" onclick="navigate('seller-apply')" class="btn-primary px-6 py-2.5 text-sm">Apply to Sell With Us</button>
+                <button type="button" onclick="navigate('about')" class="btn-secondary px-6 py-2.5 text-sm">Read Our Story</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- H. CALL TO ACTION -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-center">
+          <div class="bg-[#3B2621] text-[#FAF5EE] rounded-3xl px-6 py-12 sm:px-12 relative overflow-hidden">
+            <p class="text-xs uppercase tracking-[0.22em] text-[#D48C94] font-semibold mb-2">Ready to Taste?</p>
+            <h2 class="font-serif-brand text-3xl sm:text-4xl mb-3">Order something unforgettable today.</h2>
+            <p class="text-sm text-[#FAF5EE]/80 max-w-lg mx-auto mb-7">
+              Filter by category, favorite baker, or budget—and order directly from approved local artisans.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="navigate('shop')" class="bg-[#FAF5EE] text-[#3B2621] hover:bg-white rounded-full px-7 py-3 text-sm font-semibold transition-colors">Explore the Shop</button>
+              <button type="button" onclick="navigate('seller-apply')" class="border border-[#C68B59] text-[#FAF5EE] hover:bg-white/10 rounded-full px-7 py-3 text-sm font-medium transition-colors">Open a Baker Storefront</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function getFilteredShopProducts() {
+      const f = UI.shopFilters;
+      let list = DataService.getPublicProducts();
+
+      if (f.search.trim()) {
+        const q = f.search.trim().toLowerCase();
+        list = list.filter(p => {
+          const seller = DataService.getSellerById(p.sellerId);
+          return p.name.toLowerCase().includes(q)
+            || (p.shortDescription || "").toLowerCase().includes(q)
+            || (p.description || "").toLowerCase().includes(q)
+            || p.category.toLowerCase().includes(q)
+            || (seller && seller.storefrontName.toLowerCase().includes(q));
+        });
+      }
+      if (f.category && f.category !== "All") {
+        list = list.filter(p => p.category === f.category);
+      }
+      if (f.sellerId && f.sellerId !== "All") {
+        list = list.filter(p => p.sellerId === f.sellerId);
+      }
+      if (f.minPrice !== "" && !isNaN(Number(f.minPrice))) {
+        list = list.filter(p => p.price >= Number(f.minPrice));
+      }
+      if (f.maxPrice !== "" && !isNaN(Number(f.maxPrice))) {
+        list = list.filter(p => p.price <= Number(f.maxPrice));
+      }
+
+      if (f.sort === "price_asc") list.sort((a, b) => a.price - b.price);
+      else if (f.sort === "price_desc") list.sort((a, b) => b.price - a.price);
+      else if (f.sort === "newest") list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      else if (f.sort === "name_asc") list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      return list;
+    }
+
+    function updateShopFilter(key, value) {
+      UI.shopFilters[key] = value;
+      renderMain();
+      const el = document.getElementById("shop-filter-" + key);
+      if (el && (key === "search" || key === "minPrice" || key === "maxPrice")) {
+        el.focus();
+        if (el.setSelectionRange && typeof value === "string") {
+          el.setSelectionRange(value.length, value.length);
+        }
+      }
+    }
+
+    function clearShopFilters() {
+      UI.shopFilters = { search: "", category: "All", sellerId: "All", minPrice: "", maxPrice: "", sort: "featured", mobileFiltersOpen: false };
+      renderMain();
+    }
+
+    function renderShop() {
+      const f = UI.shopFilters;
+      const sellers = DataService.getApprovedSellers();
+      const allPublic = DataService.getPublicProducts();
+      const filtered = getFilteredShopProducts();
+      const hasActiveFilters = f.search || f.category !== "All" || f.sellerId !== "All" || f.minPrice !== "" || f.maxPrice !== "";
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Curated Marketplace</p>
+              <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa mt-1">Shop Artisanal Bakes</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="UI.shopFilters.mobileFiltersOpen = !UI.shopFilters.mobileFiltersOpen; renderMain();" class="md:hidden btn-secondary px-4 py-2 text-xs inline-flex items-center gap-1.5">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>Filters</span>
+              </button>
+              <div class="flex items-center gap-2">
+                <label for="shop-filter-sort" class="text-xs text-muted hidden sm:inline">Sort:</label>
+                <select id="shop-filter-sort" onchange="updateShopFilter('sort', this.value)" class="mfw-input text-xs py-2 w-auto">
+                  <option value="featured" ${f.sort === "featured" ? "selected" : ""}>Featured</option>
+                  <option value="price_asc" ${f.sort === "price_asc" ? "selected" : ""}>Price: Low to High</option>
+                  <option value="price_desc" ${f.sort === "price_desc" ? "selected" : ""}>Price: High to Low</option>
+                  <option value="newest" ${f.sort === "newest" ? "selected" : ""}>Newest</option>
+                  <option value="name_asc" ${f.sort === "name_asc" ? "selected" : ""}>Name: A–Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Combined Filter Bar -->
+          <div class="${f.mobileFiltersOpen ? "block" : "hidden md:block"} bg-white border border-[#E7DCCE] rounded-2xl p-4 sm:p-5 mb-8 shadow-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+              <div class="lg:col-span-4">
+                <label for="shop-filter-search" class="block text-xs font-semibold text-cocoa mb-1">Search Products</label>
+                <input id="shop-filter-search" type="text" value="${escapeHtml(f.search)}" oninput="updateShopFilter('search', this.value)" placeholder="Cake, sourdough, rosewater..." class="mfw-input text-sm" />
+              </div>
+              <div class="lg:col-span-2">
+                <label for="shop-filter-category" class="block text-xs font-semibold text-cocoa mb-1">Category</label>
+                <select id="shop-filter-category" onchange="updateShopFilter('category', this.value)" class="mfw-input text-sm">
+                  <option value="All">All Categories</option>
+                  ${CATEGORIES.map(c => `<option value="${c.id}" ${f.category === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
+                </select>
+              </div>
+              <div class="lg:col-span-3">
+                <label for="shop-filter-seller" class="block text-xs font-semibold text-cocoa mb-1">Baker / Seller</label>
+                <select id="shop-filter-seller" onchange="updateShopFilter('sellerId', this.value)" class="mfw-input text-sm">
+                  <option value="All">All Approved Bakers</option>
+                  ${sellers.map(s => `<option value="${s.id}" ${f.sellerId === s.id ? "selected" : ""}>${escapeHtml(s.storefrontName)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+                <div>
+                  <label for="shop-filter-minPrice" class="block text-xs font-semibold text-cocoa mb-1">Min (R)</label>
+                  <input id="shop-filter-minPrice" type="number" min="0" value="${escapeHtml(f.minPrice)}" oninput="updateShopFilter('minPrice', this.value)" placeholder="0" class="mfw-input text-sm" />
+                </div>
+                <div>
+                  <label for="shop-filter-maxPrice" class="block text-xs font-semibold text-cocoa mb-1">Max (R)</label>
+                  <input id="shop-filter-maxPrice" type="number" min="0" value="${escapeHtml(f.maxPrice)}" oninput="updateShopFilter('maxPrice', this.value)" placeholder="1000" class="mfw-input text-sm" />
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#F3EAE0] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-muted">Showing <strong class="text-cocoa">${filtered.length}</strong> of ${allPublic.length} available bakes</span>
+              ${hasActiveFilters ? `<button type="button" onclick="clearShopFilters()" class="text-berry font-semibold hover:underline">Clear All Filters</button>` : `<span class="text-muted">Combine search, category, baker, and price range</span>`}
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white border border-[#E7DCCE] rounded-2xl p-12 text-center">
+              <i data-lucide="search-x" class="w-10 h-10 text-[#C68B59] mx-auto mb-3"></i>
+              <h3 class="font-serif-brand text-2xl text-cocoa">No bakes match your current filters</h3>
+              <p class="text-sm text-muted mt-2 max-w-md mx-auto">Try widening your price range, switching categories, or clearing your search term.</p>
+              <button type="button" onclick="clearShopFilters()" class="btn-primary px-6 py-2.5 text-sm mt-5">Reset All Filters</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map(renderProductCard).join("")}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderProductDetail(productId) {
+      const product = DataService.state.products.find(p => p.id === productId);
+      if (!product) {
+        return `<div class="max-w-3xl mx-auto px-4 py-20 text-center">
+          <h2 class="font-serif-brand text-3xl text-cocoa">Product not found</h2>
+          <button type="button" onclick="navigate('shop')" class="btn-primary px-6 py-2.5 text-sm mt-4">Return to Shop</button>
+        </div>`;
+      }
+      const seller = DataService.getSellerById(product.sellerId);
+      const isAvail = product.active && product.available && seller && seller.status === "approved";
+      const related = DataService.getPublicProducts()
+        .filter(p => p.id !== product.id && (p.category === product.category || p.sellerId === product.sellerId))
+        .slice(0, 3);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <button type="button" onclick="navigate('shop')" class="text-xs font-medium text-muted hover:text-cocoa inline-flex items-center gap-1.5 mb-6">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Back to Shop</span>
+          </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-6">
+              <div class="aspect-[4/3] rounded-3xl overflow-hidden bg-[#F3EAE0] border border-[#E7DCCE] shadow-sm">
+                <img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="badge badge-caramel">${escapeHtml(product.category)}</span>
+                  <span class="badge ${isAvail ? "badge-approved" : "badge-suspended"}">${isAvail ? "Available" : "Unavailable"}</span>
+                </div>
+                <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa leading-tight">${escapeHtml(product.name)}</h1>
+                <p class="text-2xl font-semibold text-berry mt-3">${formatZAR(product.price)}</p>
+              </div>
+
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${escapeHtml(product.description)}</p>
+
+              <!-- Seller Attribution Card -->
+              ${seller ? `
+                <div class="bg-[#F3EAE0]/70 border border-[#E7DCCE] rounded-2xl p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-12 h-12 rounded-full object-cover border border-[#E7DCCE]" />
+                    <div>
+                      <span class="text-[11px] uppercase tracking-wider text-muted block">Baked by</span>
+                      <span class="font-serif-brand text-base font-semibold text-cocoa">${escapeHtml(seller.storefrontName)}</span>
+                      <span class="text-xs text-muted block">${escapeHtml(seller.location || "South Africa")}</span>
+                    </div>
+                  </div>
+                  <button type="button" onclick="navigate('seller', '${seller.id}')" class="btn-secondary px-4 py-1.5 text-xs shrink-0">Visit Storefront</button>
+                </div>
+              ` : ""}
+
+              <!-- Quantity & Add to Cart -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <div class="inline-flex items-center border border-[#E7DCCE] rounded-full bg-white">
+                  <button type="button" onclick="stepDetailQty(-1)" class="px-3.5 py-2 text-cocoa hover:bg-[#F3EAE0] rounded-l-full" aria-label="Decrease quantity">−</button>
+                  <input id="detail-qty-input" type="number" min="1" max="50" value="1" class="w-12 text-center text-sm font-semibold text-cocoa bg-transparent focus:outline-none" aria-label="Quantity" />
+                  <button type="button" onclick="stepDetailQty(1)" class="px-3.5 py-2 text-cocoa hover:bg-[#F3EAE0] rounded-r-full" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" onclick="addDetailToCart('${product.id}')" ${!isAvail ? "disabled" : ""} class="btn-primary flex-1 sm:flex-none px-8 py-3 text-sm inline-flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Add to Basket</span>
+                </button>
+              </div>
+
+              <!-- Prep & Allergen Metadata -->
+              <div class="border-t border-[#E7DCCE] pt-5 space-y-2.5 text-xs text-muted">
+                ${product.prepInfo ? `<div class="flex gap-2"><strong class="text-cocoa w-28 shrink-0">Preparation:</strong><span>${escapeHtml(product.prepInfo)}</span></div>` : ""}
+                ${product.allergens ? `<div class="flex gap-2"><strong class="text-cocoa w-28 shrink-0">Allergens:</strong><span>${escapeHtml(product.allergens)}</span></div>` : ""}
+                ${product.tags && product.tags.length ? `<div class="flex gap-2 items-center"><strong class="text-cocoa w-28 shrink-0">Notes:</strong><div class="flex flex-wrap gap-1.5">${product.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-[#F3EAE0] text-cocoa">${escapeHtml(t)}</span>`).join("")}</div></div>` : ""}
+              </div>
+            </div>
+          </div>
+
+          ${related.length ? `
+            <div class="mt-16 pt-12 border-t border-[#E7DCCE]">
+              <h2 class="font-serif-brand text-2xl text-cocoa mb-6">You May Also Enjoy</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${related.map(renderProductCard).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    function stepDetailQty(delta) {
+      const inp = document.getElementById("detail-qty-input");
+      if (!inp) return;
+      const v = Math.max(1, Math.min(50, (Number(inp.value) || 1) + delta));
+      inp.value = v;
+    }
+
+    function addDetailToCart(productId) {
+      const inp = document.getElementById("detail-qty-input");
+      const qty = Math.max(1, Number(inp ? inp.value : 1) || 1);
+      addToCart(productId, qty);
+    }
+
+    function renderSellers() {
+      const approved = DataService.getApprovedSellers();
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Curated Artisans</p>
+              <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa mt-1">Explore Our Bakers</h1>
+              <p class="text-sm text-muted mt-2 max-w-xl">Every storefront below has been reviewed and approved by the Mbali Flour Works team.</p>
+            </div>
+            <button type="button" onclick="navigate('seller-apply')" class="btn-primary px-6 py-2.5 text-sm self-start md:self-auto">Apply as a Baker</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${approved.map(renderSellerCard).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSellerStorefront(sellerId) {
+      const seller = DataService.getSellerById(sellerId);
+      if (!seller || seller.status !== "approved") {
+        return `<div class="max-w-2xl mx-auto px-4 py-20 text-center">
+          <h2 class="font-serif-brand text-3xl text-cocoa">Storefront Unavailable</h2>
+          <p class="text-sm text-muted mt-2">This storefront is either pending approval or not publicly active.</p>
+          <button type="button" onclick="navigate('sellers')" class="btn-primary px-6 py-2.5 text-sm mt-5">Explore Approved Bakers</button>
+        </div>`;
+      }
+      const sf = UI.storefrontFilters;
+      let products = DataService.getPublicProducts().filter(p => p.sellerId === seller.id);
+      const cats = ["All", ...new Set(products.map(p => p.category))];
+      if (sf.search.trim()) {
+        const q = sf.search.trim().toLowerCase();
+        products = products.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+      }
+      if (sf.category !== "All") {
+        products = products.filter(p => p.category === sf.category);
+      }
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <button type="button" onclick="navigate('sellers')" class="text-xs font-medium text-muted hover:text-cocoa inline-flex items-center gap-1.5 mb-6">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>All Bakers</span>
+          </button>
+
+          <div class="bg-white border border-[#E7DCCE] rounded-3xl p-6 sm:p-10 mb-10 shadow-xs">
+            <div class="flex flex-col md:flex-row md:items-center gap-6">
+              <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-24 h-24 rounded-full object-cover border-2 border-[#C68B59]/50 shrink-0" />
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="badge badge-approved">Approved Baker</span>
+                  <span class="text-xs text-caramel font-medium">${escapeHtml(seller.businessType)}</span>
+                </div>
+                <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa">${escapeHtml(seller.storefrontName)}</h1>
+                <p class="text-sm text-muted mt-2 max-w-2xl leading-relaxed">${escapeHtml(seller.description)}</p>
+                <div class="flex flex-wrap items-center gap-4 mt-4 text-xs text-muted">
+                  ${seller.location ? `<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#C68B59]"></i>${escapeHtml(seller.location)}</span>` : ""}
+                  ${seller.publicContact ? `<span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-[#C68B59]"></i>${escapeHtml(seller.publicContact)}</span>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <h2 class="font-serif-brand text-2xl text-cocoa">Storefront Collection (${products.length})</h2>
+            <div class="flex flex-wrap gap-2">
+              <input type="text" value="${escapeHtml(sf.search)}" oninput="UI.storefrontFilters.search = this.value; renderMain();" placeholder="Search this baker..." class="mfw-input text-xs py-2 w-48" />
+              <select onchange="UI.storefrontFilters.category = this.value; renderMain();" class="mfw-input text-xs py-2 w-auto">
+                ${cats.map(c => `<option value="${c}" ${sf.category === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          ${products.length === 0 ? `
+            <div class="bg-white border border-[#E7DCCE] rounded-2xl p-10 text-center">
+              <p class="text-sm text-muted">No matching products in this storefront right now.</p>
+              <button type="button" onclick="UI.storefrontFilters = {search:'',category:'All'}; renderMain();" class="btn-secondary px-4 py-2 text-xs mt-3">Show All</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${products.map(renderProductCard).join("")}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+          <div class="text-center max-w-2xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold mb-2">Our Story</p>
+            <h1 class="font-serif-brand text-4xl sm:text-5xl text-cocoa">Crafted in family, shared across tables.</h1>
+            <p class="text-base text-muted mt-4 leading-relaxed">
+              Mbali Flour Works was born from the meaning of <em>Mbali</em> and <em>Ruvarashe</em>—a flower. Just as flour transforms simple ingredients into celebration, our marketplace brings together independent bakers who care deeply about every crumb.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="editorial-card p-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-caramel">01 · Brand First</span>
+              <h3 class="font-serif-brand text-xl text-cocoa mt-2">One Curated Standard</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">Every baker retains their own creative identity while meeting one cohesive standard of presentation, freshness, and care.</p>
+            </div>
+            <div class="editorial-card p-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-caramel">02 · Vetted Bakers</span>
+              <h3 class="font-serif-brand text-xl text-cocoa mt-2">Approved by Hand</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">No seller goes live automatically. Each storefront application is reviewed by our administrators before products appear publicly.</p>
+            </div>
+            <div class="editorial-card p-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-caramel">03 · Transparent</span>
+              <h3 class="font-serif-brand text-xl text-cocoa mt-2">Know Your Baker</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">From product cards to multi-seller checkout, you always see exactly which artisan studio is baking and fulfilling each item.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5 space-y-4">
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Get in Touch</p>
+              <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa">We'd love to hear from you.</h1>
+              <p class="text-sm text-muted leading-relaxed">Questions about custom celebration orders, seller applications, or marketplace support? Send us a note.</p>
+              <div class="bg-white border border-[#E7DCCE] rounded-2xl p-5 space-y-2.5 text-xs text-muted">
+                <div><strong class="text-cocoa block">Email (Placeholder)</strong>[hello@mbaliflourworks.example]</div>
+                <div><strong class="text-cocoa block">Location (Placeholder)</strong>[Centurion, Gauteng, South Africa]</div>
+                <div><strong class="text-cocoa block">Studio Hours (Placeholder)</strong>[Tuesday – Saturday, 08:00 – 16:00]</div>
+              </div>
+            </div>
+            <div class="md:col-span-7 bg-white border border-[#E7DCCE] rounded-2xl p-6 sm:p-8 shadow-xs">
+              <form onsubmit="submitContactForm(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Your Name *</label>
+                  <input type="text" required id="contact-name" class="mfw-input" placeholder="Full name" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Email Address *</label>
+                  <input type="email" required id="contact-email" class="mfw-input" placeholder="you@example.com" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Message *</label>
+                  <textarea required id="contact-msg" rows="4" class="mfw-input" placeholder="How can we help?"></textarea>
+                </div>
+                <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Thank you! Your inquiry has been recorded (MVP demo).", "success");
+    }
+
+    /* ============================================================
+       8. CUSTOMER AUTH & ACCOUNT
+       ============================================================ */
+    function renderAuth() {
+      const tab = UI.authTab;
+      return `
+        <section class="max-w-md mx-auto px-4 py-12">
+          <div class="text-center mb-6">
+            <img src="${ASSETS.logo}" alt="Mbali Flour Works" class="w-16 h-16 rounded-full mx-auto border border-[#E7DCCE] mb-3" />
+            <h1 class="font-serif-brand text-3xl text-cocoa">
+              ${tab === "login" ? "Welcome Back" : tab === "register" ? "Create Customer Account" : tab === "forgot" ? "Reset Your Password" : "Set New Password"}
+            </h1>
+            <p class="text-xs text-muted mt-1">
+              ${tab === "login" ? "Sign in to your customer, seller, or administrator account." : tab === "register" ? "Join Mbali Flour Works to track orders and save your details." : "Secure password recovery flow (simulated in MVP)."}
+            </p>
+          </div>
+
+          <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 sm:p-7 shadow-xs">
+            ${tab === "login" || tab === "register" ? `
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#F3EAE0] mb-6 text-xs font-semibold">
+                <button type="button" onclick="UI.authTab='login'; renderMain();" class="py-2 rounded-full ${tab === "login" ? "bg-white text-cocoa shadow-xs" : "text-muted"}">Sign In</button>
+                <button type="button" onclick="UI.authTab='register'; renderMain();" class="py-2 rounded-full ${tab === "register" ? "bg-white text-cocoa shadow-xs" : "text-muted"}">Customer Sign Up</button>
+              </div>
+            ` : ""}
+
+            ${tab === "login" ? `
+              <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Email Address</label>
+                  <input type="email" required id="login-email" class="mfw-input" placeholder="you@example.com" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-semibold text-cocoa">Password</label>
+                    <button type="button" onclick="UI.authTab='forgot'; renderMain();" class="text-xs text-berry hover:underline">Forgot password?</button>
+                  </div>
+                  <input type="password" required id="login-password" class="mfw-input" placeholder="••••••••" />
+                </div>
+                <button type="submit" class="btn-primary w-full py-2.5 text-sm">Sign In</button>
+              </form>
+              <div class="mt-5 pt-5 border-t border-[#F3EAE0] text-center">
+                <p class="text-xs text-muted mb-2">Want to sell your baked goods on Mbali Flour Works?</p>
+                <button type="button" onclick="navigate('seller-apply')" class="text-xs font-semibold text-berry hover:underline">Submit a Seller Application →</button>
+              </div>
+            ` : tab === "register" ? `
+              <form onsubmit="handleCustomerRegister(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">First Name *</label>
+                    <input type="text" required id="reg-first" class="mfw-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">Last Name *</label>
+                    <input type="text" required id="reg-last" class="mfw-input" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Email Address *</label>
+                  <input type="email" required id="reg-email" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Phone Number (optional)</label>
+                  <input type="tel" id="reg-phone" class="mfw-input" placeholder="+27 ..." />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Password (min 8 chars) *</label>
+                  <input type="password" required minlength="8" id="reg-pass" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Confirm Password *</label>
+                  <input type="password" required minlength="8" id="reg-pass2" class="mfw-input" />
+                </div>
+                <label class="flex items-start gap-2 text-xs text-muted pt-1">
+                  <input type="checkbox" required id="reg-terms" class="mt-0.5 accent-[#7A3E48]" />
+                  <span>I accept the Mbali Flour Works Marketplace Terms and Privacy Policy.</span>
+                </label>
+                <button type="submit" class="btn-primary w-full py-2.5 text-sm">Create Account</button>
+              </form>
+            ` : tab === "forgot" ? `
+              <form onsubmit="handleForgotPassword(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Account Email</label>
+                  <input type="email" required id="forgot-email" class="mfw-input" placeholder="you@example.com" />
+                </div>
+                <button type="submit" class="btn-primary w-full py-2.5 text-sm">Send Reset Link</button>
+                <button type="button" onclick="UI.authTab='login'; renderMain();" class="btn-secondary w-full py-2 text-xs">Back to Sign In</button>
+              </form>
+            ` : `
+              <form onsubmit="handlePasswordReset(event)" class="space-y-4">
+                <p class="text-xs bg-[#F3EAE0] p-3 rounded-lg text-cocoa">Simulated reset token verified for <strong>${escapeHtml(UI.resetTargetEmail)}</strong>. Production requires signed server-side expiring reset links.</p>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">New Password (min 8 chars)</label>
+                  <input type="password" required minlength="8" id="reset-pass1" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Confirm New Password</label>
+                  <input type="password" required minlength="8" id="reset-pass2" class="mfw-input" />
+                </div>
+                <button type="submit" class="btn-primary w-full py-2.5 text-sm">Update Password</button>
+              </form>
+            `}
+          </div>
+
+          <p class="text-[11px] text-center text-muted mt-4">
+            MVP Security Note: Authentication is simulated locally for demonstration. Production requires server-side password hashing (Argon2id/bcrypt), HttpOnly session cookies, and server-enforced RBAC.
+          </p>
+        </section>
+      `;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-password").value;
+      const user = DataService.state.users.find(u => u.email.toLowerCase() === email && u.passwordHash === pass);
+      if (!user) {
+        showToast("Invalid email or password. Tip: use the Demo Guide (bottom-left) to view demo accounts.", "error");
+        return;
+      }
+      DataService.state.currentUserId = user.id;
+      DataService.save();
+      showToast(`Welcome back, ${user.firstName}!`, "success");
+      if (user.role === "admin") navigate("admin");
+      else if (user.role === "seller") {
+        const s = DataService.getSellerForUser(user);
+        navigate(s && s.status === "approved" ? "seller-dashboard" : "seller-status");
+      } else navigate("account");
+    }
+
+    function handleCustomerRegister(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("reg-first").value.trim();
+      const lastName = document.getElementById("reg-last").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const p1 = document.getElementById("reg-pass").value;
+      const p2 = document.getElementById("reg-pass2").value;
+
+      if (p1 !== p2) { showToast("Passwords do not match.", "error"); return; }
+      if (DataService.state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast("An account with this email already exists.", "error"); return;
+      }
+      const newUser = {
+        id: "usr-cust-" + Date.now(),
+        role: "customer",
+        firstName, lastName, email, phone,
+        passwordHash: p1,
+        createdAt: new Date().toISOString()
+      };
+      DataService.state.users.push(newUser);
+      DataService.state.currentUserId = newUser.id;
+      DataService.log(`${firstName} ${lastName}`, "customer_registered", "Registered a new customer account.");
+      DataService.save();
+      showToast("Customer account created! Welcome to Mbali Flour Works.", "success");
+      navigate("account");
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById("forgot-email").value.trim().toLowerCase();
+      const user = DataService.state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        showToast("If an account exists for that email, a reset link has been prepared.", "info");
+        return;
+      }
+      UI.resetTargetEmail = email;
+      UI.authTab = "reset";
+      renderMain();
+      showToast("Reset flow ready (MVP simulation).", "info");
+    }
+
+    function handlePasswordReset(e) {
+      e.preventDefault();
+      const p1 = document.getElementById("reset-pass1").value;
+      const p2 = document.getElementById("reset-pass2").value;
+      if (p1 !== p2) { showToast("Passwords do not match.", "error"); return; }
+      const user = DataService.state.users.find(u => u.email.toLowerCase() === UI.resetTargetEmail);
+      if (user) {
+        user.passwordHash = p1;
+        DataService.save();
+      }
+      UI.authTab = "login";
+      renderMain();
+      showToast("Password updated. You can now sign in.", "success");
+    }
+
+    function renderAccessDenied(requiredRole) {
+      return `
+        <section class="max-w-lg mx-auto px-4 py-20 text-center">
+          <div class="bg-white border border-[#E7DCCE] rounded-2xl p-8 shadow-xs">
+            <i data-lucide="lock" class="w-10 h-10 text-[#7A3E48] mx-auto mb-3"></i>
+            <h2 class="font-serif-brand text-2xl text-cocoa">Access Restricted</h2>
+            <p class="text-sm text-muted mt-2">This area is restricted to authorized <strong>${escapeHtml(requiredRole)}</strong> accounts. Customers, sellers, and administrators are separated by role.</p>
+            <div class="flex justify-center gap-3 mt-6">
+              <button type="button" onclick="navigate('home')" class="btn-secondary px-5 py-2 text-sm">Return Home</button>
+              <button type="button" onclick="navigate('auth')" class="btn-primary px-5 py-2 text-sm">Sign In</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCustomerAccount() {
+      const user = DataService.getCurrentUser();
+      if (!user || user.role !== "customer") return renderAccessDenied("Customer");
+      const myOrders = DataService.state.orders.filter(o => o.customerId === user.id);
+
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Customer Account</p>
+              <h1 class="font-serif-brand text-3xl text-cocoa mt-1">Hello, ${escapeHtml(user.firstName)}</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="navigate('cart')" class="btn-secondary px-4 py-2 text-xs">View Basket (${getCartCount()})</button>
+              <button type="button" onclick="logoutUser()" class="btn-secondary px-4 py-2 text-xs text-berry">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 border-b border-[#E7DCCE] mb-6 overflow-x-auto">
+            ${[
+              { id: "profile", label: "Profile Details" },
+              { id: "orders", label: `Order History (${myOrders.length})` },
+              { id: "security", label: "Change Password" }
+            ].map(t => `
+              <button type="button" onclick="UI.accountTab='${t.id}'; renderMain();"
+                class="px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap ${UI.accountTab === t.id ? "border-[#7A3E48] text-[#7A3E48]" : "border-transparent text-muted hover:text-cocoa"}">
+                ${t.label}
+              </button>
+            `).join("")}
+          </div>
+
+          ${UI.accountTab === "profile" ? `
+            <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 max-w-xl">
+              <form onsubmit="saveCustomerProfile(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">First Name</label>
+                    <input type="text" required id="prof-first" value="${escapeHtml(user.firstName)}" class="mfw-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">Last Name</label>
+                    <input type="text" required id="prof-last" value="${escapeHtml(user.lastName)}" class="mfw-input" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Email</label>
+                  <input type="email" required id="prof-email" value="${escapeHtml(user.email)}" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Phone</label>
+                  <input type="tel" id="prof-phone" value="${escapeHtml(user.phone || "")}" class="mfw-input" />
+                </div>
+                <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Save Changes</button>
+              </form>
+            </div>
+          ` : UI.accountTab === "orders" ? `
+            ${myOrders.length === 0 ? `
+              <div class="bg-white border border-[#E7DCCE] rounded-2xl p-10 text-center">
+                <p class="font-serif-brand text-xl text-cocoa">No orders yet</p>
+                <p class="text-sm text-muted mt-1">Explore our curated bakers and place your first order.</p>
+                <button type="button" onclick="navigate('shop')" class="btn-primary px-6 py-2.5 text-sm mt-4">Browse the Shop</button>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${myOrders.map(ord => `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F3EAE0]">
+                      <div>
+                        <span class="font-semibold text-cocoa text-sm">${escapeHtml(ord.id)}</span>
+                        <span class="text-xs text-muted ml-2">${formatDate(ord.createdAt)}</span>
+                      </div>
+                      <div class="flex items-center gap-3">
+                        <span class="badge badge-caramel">${escapeHtml(ord.status)}</span>
+                        <span class="font-semibold text-cocoa">${formatZAR(ord.total)}</span>
+                      </div>
+                    </div>
+                    <div class="mt-3 space-y-3">
+                      ${ord.sellerGroups.map(g => `
+                        <div class="bg-[#FAF5EE] rounded-xl p-3.5 text-xs">
+                          <div class="flex justify-between font-semibold text-cocoa mb-1.5">
+                            <span>Baker: ${escapeHtml(g.sellerName)}</span>
+                            <span class="capitalize text-caramel">${escapeHtml(g.fulfillment)}</span>
+                          </div>
+                          ${g.items.map(it => `<div class="flex justify-between text-muted py-0.5"><span>${it.quantity} × ${escapeHtml(it.name)}</span><span>${formatZAR(it.price * it.quantity)}</span></div>`).join("")}
+                          ${g.address ? `<p class="text-[11px] text-muted mt-1.5 pt-1.5 border-t border-[#E7DCCE]">Delivery address: ${escapeHtml(g.address)}</p>` : ""}
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          ` : `
+            <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 max-w-md">
+              <form onsubmit="changeUserPassword(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Current Password</label>
+                  <input type="password" required id="ch-curr" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">New Password (min 8 chars)</label>
+                  <input type="password" required minlength="8" id="ch-new1" class="mfw-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Confirm New Password</label>
+                  <input type="password" required minlength="8" id="ch-new2" class="mfw-input" />
+                </div>
+                <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Update Password</button>
+              </form>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function saveCustomerProfile(e) {
+      e.preventDefault();
+      const user = DataService.getCurrentUser();
+      if (!user) return;
+      user.firstName = document.getElementById("prof-first").value.trim();
+      user.lastName = document.getElementById("prof-last").value.trim();
+      user.email = document.getElementById("prof-email").value.trim();
+      user.phone = document.getElementById("prof-phone").value.trim();
+      DataService.save();
+      renderApp();
+      showToast("Profile updated.", "success");
+    }
+
+    function changeUserPassword(e) {
+      e.preventDefault();
+      const user = DataService.getCurrentUser();
+      if (!user) return;
+      const curr = document.getElementById("ch-curr").value;
+      const n1 = document.getElementById("ch-new1").value;
+      const n2 = document.getElementById("ch-new2").value;
+      if (curr !== user.passwordHash) { showToast("Current password is incorrect.", "error"); return; }
+      if (n1 !== n2) { showToast("New passwords do not match.", "error"); return; }
+      user.passwordHash = n1;
+      DataService.save();
+      e.target.reset();
+      showToast("Password changed successfully.", "success");
+    }
+
+    /* ============================================================
+       9. MULTI-SELLER CART & CHECKOUT
+       ============================================================ */
+    function renderCart() {
+      const groups = getCartGroupedBySeller();
+      const grandTotal = groups.reduce((s, g) => s + g.subtotal, 0);
+
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa mb-2">Your Shopping Basket</h1>
+          <p class="text-sm text-muted mb-8">Items are grouped by independent baker so collection and delivery stay crystal clear.</p>
+
+          ${groups.length === 0 ? `
+            <div class="bg-white border border-[#E7DCCE] rounded-2xl p-12 text-center">
+              <i data-lucide="shopping-bag" class="w-10 h-10 text-[#C68B59] mx-auto mb-3"></i>
+              <h2 class="font-serif-brand text-2xl text-cocoa">Your basket is empty</h2>
+              <p class="text-sm text-muted mt-1">Browse freshly baked cakes, breads, and pastries from our approved bakers.</p>
+              <button type="button" onclick="navigate('shop')" class="btn-primary px-6 py-2.5 text-sm mt-5">Continue Shopping</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-8 space-y-5">
+                ${groups.map(g => `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl overflow-hidden">
+                    <div class="bg-[#F3EAE0]/70 px-5 py-3 flex items-center justify-between border-b border-[#E7DCCE]">
+                      <button type="button" onclick="navigate('seller', '${g.seller.id}')" class="flex items-center gap-2.5 text-left">
+                        <img src="${g.seller.logo}" alt="${escapeHtml(g.seller.storefrontName)}" class="w-7 h-7 rounded-full object-cover border border-[#E7DCCE]" />
+                        <div>
+                          <span class="text-xs font-semibold text-cocoa block">${escapeHtml(g.seller.storefrontName)}</span>
+                          <span class="text-[11px] text-muted">${escapeHtml(g.seller.location || "Independent Baker")}</span>
+                        </div>
+                      </button>
+                      <span class="text-xs font-semibold text-cocoa">Seller Subtotal: ${formatZAR(g.subtotal)}</span>
+                    </div>
+                    <div class="divide-y divide-[#F3EAE0]">
+                      ${g.items.map(it => `
+                        <div class="p-4 sm:p-5 flex items-center gap-4">
+                          <img src="${it.product.image}" alt="${escapeHtml(it.product.name)}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[#E7DCCE] shrink-0" />
+                          <div class="flex-1 min-w-0">
+                            <h3 class="font-serif-brand text-base text-cocoa truncate cursor-pointer hover:text-berry" onclick="navigate('product', '${it.product.id}')">${escapeHtml(it.product.name)}</h3>
+                            <p class="text-xs text-muted mt-0.5">${formatZAR(it.product.price)} each</p>
+                            <div class="flex items-center gap-3 mt-2.5">
+                              <div class="inline-flex items-center border border-[#E7DCCE] rounded-full text-xs">
+                                <button type="button" onclick="updateCartQty('${it.product.id}', -1)" class="px-2.5 py-1 hover:bg-[#F3EAE0] rounded-l-full">−</button>
+                                <span class="px-2.5 font-semibold">${it.quantity}</span>
+                                <button type="button" onclick="updateCartQty('${it.product.id}', 1)" class="px-2.5 py-1 hover:bg-[#F3EAE0] rounded-r-full">+</button>
+                              </div>
+                              <button type="button" onclick="removeFromCart('${it.product.id}')" class="text-xs text-muted hover:text-berry underline">Remove</button>
+                            </div>
+                          </div>
+                          <div class="text-right font-semibold text-sm text-cocoa">${formatZAR(it.lineTotal)}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="lg:col-span-4">
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 sticky top-24 space-y-4">
+                  <h2 class="font-serif-brand text-xl text-cocoa">Order Summary</h2>
+                  <div class="space-y-2 text-sm border-b border-[#F3EAE0] pb-4">
+                    <div class="flex justify-between text-muted"><span>Bakers in basket</span><span>${groups.length}</span></div>
+                    <div class="flex justify-between text-muted"><span>Items subtotal</span><span>${formatZAR(grandTotal)}</span></div>
+                    <div class="flex justify-between text-xs text-muted"><span>Fulfillment</span><span>Selected per baker at checkout</span></div>
+                  </div>
+                  <div class="flex justify-between text-base font-semibold text-cocoa">
+                    <span>Estimated Total</span><span>${formatZAR(grandTotal)}</span>
+                  </div>
+                  ${groups.length > 1 ? `<p class="text-[11px] bg-[#F3EAE0] text-cocoa p-3 rounded-xl">Your basket contains items from <strong>${groups.length} different bakers</strong>. At checkout you can choose collection or delivery separately for each baker.</p>` : ""}
+                  <button type="button" onclick="navigate('checkout')" class="btn-primary w-full py-3 text-sm">Proceed to Checkout</button>
+                  <button type="button" onclick="navigate('shop')" class="btn-secondary w-full py-2.5 text-xs">Continue Shopping</button>
+                </div>
+              </div>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderCheckout() {
+      const groups = getCartGroupedBySeller();
+      if (groups.length === 0 && UI.lastOrderId) {
+        const ord = DataService.state.orders.find(o => o.id === UI.lastOrderId);
+        return `
+          <section class="max-w-2xl mx-auto px-4 py-14 text-center">
+            <div class="bg-white border border-[#E7DCCE] rounded-3xl p-8 sm:p-10 shadow-xs">
+              <div class="w-14 h-14 rounded-full bg-[#E9F4EC] text-[#225E36] flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-7 h-7"></i>
+              </div>
+              <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Demo Order Recorded</p>
+              <h1 class="font-serif-brand text-3xl text-cocoa mt-1">Thank you for your order!</h1>
+              <p class="text-sm text-muted mt-2">Reference: <strong class="text-cocoa">${escapeHtml(ord ? ord.id : UI.lastOrderId)}</strong></p>
+              <div class="mt-4 bg-[#FBF1DF] text-[#8A5A12] text-xs p-3.5 rounded-xl text-left">
+                <strong>MVP Demonstration Notice:</strong> No real payment was processed or charged. Payment gateway integration (e.g. PayFast/Paystack/Yoco with server-side webhooks) is pending for production.
+              </div>
+              <div class="flex flex-wrap justify-center gap-3 mt-7">
+                <button type="button" onclick="navigate('shop')" class="btn-primary px-6 py-2.5 text-sm">Continue Shopping</button>
+                ${DataService.getCurrentUser()?.role === "customer" ? `<button type="button" onclick="UI.accountTab='orders'; navigate('account')" class="btn-secondary px-6 py-2.5 text-sm">View Order History</button>` : ""}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+      if (groups.length === 0) return renderCart();
+
+      const user = DataService.getCurrentUser();
+      const grandTotal = groups.reduce((s, g) => s + g.subtotal, 0);
+      groups.forEach(g => {
+        if (!UI.checkoutFulfillment[g.seller.id]) UI.checkoutFulfillment[g.seller.id] = "collection";
+      });
+      const anyDelivery = groups.some(g => UI.checkoutFulfillment[g.seller.id] === "delivery");
+
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <button type="button" onclick="navigate('cart')" class="text-xs font-medium text-muted hover:text-cocoa inline-flex items-center gap-1.5 mb-5">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Back to Basket</span>
+          </button>
+          <h1 class="font-serif-brand text-3xl text-cocoa mb-2">Checkout</h1>
+          <div class="bg-[#FBF1DF] border border-[#E7DCCE] text-[#8A5A12] text-xs px-4 py-3 rounded-xl mb-8 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span><strong>MVP Demonstration Checkout:</strong> Payment processing is not yet integrated. No card details are collected or stored, and submitting places a simulated demonstration order.</span>
+          </div>
+
+          <form onsubmit="submitCheckout(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 space-y-4">
+                <h2 class="font-serif-brand text-xl text-cocoa">1. Customer & Contact Details</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">Full Name *</label>
+                    <input type="text" required id="co-name" value="${escapeHtml(user ? `${user.firstName} ${user.lastName}` : "")}" class="mfw-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-cocoa mb-1">Phone Number *</label>
+                    <input type="tel" required id="co-phone" value="${escapeHtml(user?.phone || "")}" placeholder="+27 ..." class="mfw-input" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-cocoa mb-1">Email Address *</label>
+                  <input type="email" required id="co-email" value="${escapeHtml(user?.email || "")}" class="mfw-input" />
+                </div>
+              </div>
+
+              <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 space-y-4">
+                <h2 class="font-serif-brand text-xl text-cocoa">2. Fulfillment per Baker</h2>
+                <p class="text-xs text-muted">Products from different bakers are prepared in separate kitchens. Choose collection or delivery for each baker.</p>
+                ${groups.map(g => `
+                  <div class="border border-[#E7DCCE] rounded-xl p-4 bg-[#FAF5EE]/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span class="font-semibold text-sm text-cocoa">${escapeHtml(g.seller.storefrontName)}</span>
+                      <span class="text-xs text-muted">${escapeHtml(g.seller.publicContact || g.seller.location)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <label class="flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer text-xs font-medium ${UI.checkoutFulfillment[g.seller.id] === "collection" ? "bg-white border-[#7A3E48] text-cocoa" : "border-[#E7DCCE] text-muted"}">
+                        <input type="radio" name="fulfill_${g.seller.id}" value="collection" ${UI.checkoutFulfillment[g.seller.id] === "collection" ? "checked" : ""} onchange="UI.checkoutFulfillment['${g.seller.id}']='collection'; renderMain();" class="accent-[#7A3E48]" />
+                        <span>Studio Collection</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer text-xs font-medium ${UI.checkoutFulfillment[g.seller.id] === "delivery" ? "bg-white border-[#7A3E48] text-cocoa" : "border-[#E7DCCE] text-muted"}">
+                        <input type="radio" name="fulfill_${g.seller.id}" value="delivery" ${UI.checkoutFulfillment[g.seller.id] === "delivery" ? "checked" : ""} onchange="UI.checkoutFulfillment['${g.seller.id}']='delivery'; renderMain();" class="accent-[#7A3E48]" />
+                        <span>Local Delivery</span>
+                      </label>
+                    </div>
+                  </div>
+                `).join("")}
+
+                ${anyDelivery ? `
+                  <div class="pt-2 space-y-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-cocoa">Delivery Address</h3>
+                    <input type="text" required id="co-street" class="mfw-input" placeholder="Street address & complex/unit" />
+                    <div class="grid grid-cols-2 gap-3">
+                      <input type="text" required id="co-suburb" class="mfw-input" placeholder="Suburb / City" />
+                      <input type="text" required id="co-postal" class="mfw-input" placeholder="Postal code" />
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 sticky top-24 space-y-4">
+                <h2 class="font-serif-brand text-xl text-cocoa">Order Summary</h2>
+                <div class="space-y-4 border-b border-[#F3EAE0] pb-4">
+                  ${groups.map(g => `
+                    <div>
+                      <p class="text-xs font-semibold text-caramel mb-1">${escapeHtml(g.seller.storefrontName)} (${UI.checkoutFulfillment[g.seller.id]})</p>
+                      ${g.items.map(it => `
+                        <div class="flex justify-between text-xs text-muted py-0.5">
+                          <span>${it.quantity} × ${escapeHtml(it.product.name)}</span>
+                          <span class="text-cocoa font-medium">${formatZAR(it.lineTotal)}</span>
+                        </div>
+                      `).join("")}
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="flex justify-between text-base font-semibold text-cocoa">
+                  <span>Total (ZAR)</span><span>${formatZAR(grandTotal)}</span>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 text-sm">Place Demonstration Order</button>
+                <p class="text-[11px] text-center text-muted">Payment gateway integration pending · No card charged</p>
+              </div>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      const groups = getCartGroupedBySeller();
+      if (!groups.length) return;
+      const name = document.getElementById("co-name").value.trim();
+      const email = document.getElementById("co-email").value.trim();
+      const phone = document.getElementById("co-phone").value.trim();
+      const street = document.getElementById("co-street")?.value.trim() || "";
+      const suburb = document.getElementById("co-suburb")?.value.trim() || "";
+      const postal = document.getElementById("co-postal")?.value.trim() || "";
+      const fullAddress = [street, suburb, postal].filter(Boolean).join(", ");
+      const user = DataService.getCurrentUser();
+
+      const sellerGroups = groups.map(g => ({
+        sellerId: g.seller.id,
+        sellerName: g.seller.storefrontName,
+        fulfillment: UI.checkoutFulfillment[g.seller.id] || "collection",
+        address: UI.checkoutFulfillment[g.seller.id] === "delivery" ? fullAddress : "",
+        subtotal: g.subtotal,
+        items: g.items.map(it => ({ productId: it.product.id, name: it.product.name, price: it.product.price, quantity: it.quantity }))
+      }));
+
+      const total = sellerGroups.reduce((s, g) => s + g.subtotal, 0);
+      const orderId = "MFW-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      DataService.state.orders.unshift({
+        id: orderId,
+        customerId: user ? user.id : "guest",
+        customerName: name,
+        customerEmail: email,
+        customerPhone: phone,
+        createdAt: new Date().toISOString(),
+        status: "Demo Order Placed (Payment Pending Integration)",
+        sellerGroups,
+        total
+      });
+      DataService.state.cart = [];
+      DataService.log(name, "order_placed", `Placed demo order ${orderId} (${formatZAR(total)}) across ${sellerGroups.length} baker(s).`);
+      DataService.save();
+      UI.lastOrderId = orderId;
+      renderApp();
+      showToast(`Demo order ${orderId} recorded!`, "success");
+    }
+
+    /* ============================================================
+       10. SELLER REGISTRATION, APPLICATION STATUS & SELLER DASHBOARD
+       ============================================================ */
+    let tempSellerLogoData = ASSETS.craft;
+
+    function handleImageFileInput(inputEl, previewId, onReady) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        showToast("Only JPG, PNG, or WebP images are permitted.", "error");
+        inputEl.value = "";
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        showToast("Image must be 3MB or smaller.", "error");
+        inputEl.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById(previewId);
+        if (img) img.src = reader.result;
+        if (onReady) onReady(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderSellerApply() {
+      return `
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="text-center mb-8">
+            <p class="text-xs uppercase tracking-[0.2em] text-caramel font-semibold">Partner With Us</p>
+            <h1 class="font-serif-brand text-3xl sm:text-4xl text-cocoa mt-1">Seller Registration Application</h1>
+            <p class="text-sm text-muted mt-2 max-w-xl mx-auto">
+              Apply to open your artisanal storefront on Mbali Flour Works. All new applications are reviewed and approved by an administrator before selling unlocks.
+            </p>
+          </div>
+
+          <form onsubmit="submitSellerApplication(event)" class="bg-white border border-[#E7DCCE] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div>
+              <h2 class="font-serif-brand text-lg text-cocoa pb-2 border-b border-[#F3EAE0] mb-4">1. Personal Information</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">First Name *</label><input type="text" required id="sa-first" class="mfw-input" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Last Name *</label><input type="text" required id="sa-last" class="mfw-input" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Email Address *</label><input type="email" required id="sa-email" class="mfw-input" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Phone Number *</label><input type="tel" required id="sa-phone" class="mfw-input" placeholder="+27 ..." /></div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="font-serif-brand text-lg text-cocoa pb-2 border-b border-[#F3EAE0] mb-4">2. Bakery & Storefront Identity</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Business / Bakery Name *</label><input type="text" required id="sa-biz" class="mfw-input" placeholder="e.g., Golden Crumb Studio" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Public Storefront Name *</label><input type="text" required id="sa-store" class="mfw-input" placeholder="e.g., Golden Crumb Studio" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Specialty / Business Type *</label><input type="text" required id="sa-type" class="mfw-input" placeholder="e.g., Custom Cakes & Cupcakes" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">City / Area *</label><input type="text" required id="sa-loc" class="mfw-input" placeholder="e.g., Centurion, Gauteng" /></div>
+              </div>
+              <div class="mt-4">
+                <label class="block text-xs font-semibold text-cocoa mb-1">Public Collection / Contact Info *</label>
+                <input type="text" required id="sa-pubcontact" class="mfw-input" placeholder="e.g., Collection in Centurion · Wed–Sat" />
+              </div>
+              <div class="mt-4">
+                <label class="block text-xs font-semibold text-cocoa mb-1">Bakery Description *</label>
+                <textarea required id="sa-desc" rows="3" class="mfw-input" placeholder="Tell customers about your craft, ingredients, and signature bakes..."></textarea>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="font-serif-brand text-lg text-cocoa pb-2 border-b border-[#F3EAE0] mb-4">3. Brand Profile Image / Logo</h2>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <img id="sa-logo-preview" src="${tempSellerLogoData}" alt="Storefront logo preview" class="w-20 h-20 rounded-full object-cover border border-[#E7DCCE]" />
+                <div class="flex-1 w-full">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" onchange="handleImageFileInput(this, 'sa-logo-preview', (d) => tempSellerLogoData = d)" class="mfw-input text-xs" />
+                  <p class="text-[11px] text-muted mt-1">JPG, PNG, or WebP up to 3MB. Treated as untrusted input and validated before preview.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="font-serif-brand text-lg text-cocoa pb-2 border-b border-[#F3EAE0] mb-4">4. Account Security & Policies</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Password (min 8 chars) *</label><input type="password" required minlength="8" id="sa-pass1" class="mfw-input" /></div>
+                <div><label class="block text-xs font-semibold text-cocoa mb-1">Confirm Password *</label><input type="password" required minlength="8" id="sa-pass2" class="mfw-input" /></div>
+              </div>
+              <label class="flex items-start gap-2 text-xs text-muted mt-4">
+                <input type="checkbox" required class="mt-0.5 accent-[#7A3E48]" />
+                <span>I agree to the Mbali Flour Works Seller Standards and understand my storefront requires administrator approval before publishing products.</span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button type="button" onclick="navigate('home')" class="btn-secondary px-5 py-2.5 text-sm">Cancel</button>
+              <button type="submit" class="btn-primary px-7 py-2.5 text-sm">Submit Seller Application</button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function submitSellerApplication(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("sa-first").value.trim();
+      const lastName = document.getElementById("sa-last").value.trim();
+      const email = document.getElementById("sa-email").value.trim().toLowerCase();
+      const phone = document.getElementById("sa-phone").value.trim();
+      const businessName = document.getElementById("sa-biz").value.trim();
+      const storefrontName = document.getElementById("sa-store").value.trim();
+      const businessType = document.getElementById("sa-type").value.trim();
+      const location = document.getElementById("sa-loc").value.trim();
+      const publicContact = document.getElementById("sa-pubcontact").value.trim();
+      const description = document.getElementById("sa-desc").value.trim();
+      const p1 = document.getElementById("sa-pass1").value;
+      const p2 = document.getElementById("sa-pass2").value;
+
+      if (p1 !== p2) { showToast("Passwords do not match.", "error"); return; }
+      if (DataService.state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast("That email is already registered.", "error"); return;
+      }
+
+      const userId = "usr-seller-" + Date.now();
+      const sellerId = "sel-" + Date.now();
+      DataService.state.users.push({
+        id: userId, role: "seller", firstName, lastName, email, phone, passwordHash: p1, sellerId, createdAt: new Date().toISOString()
+      });
+      DataService.state.sellers.unshift({
+        id: sellerId, userId, businessName, storefrontName, businessType, location, publicContact, description,
+        logo: tempSellerLogoData || ASSETS.craft,
+        status: "pending",
+        statusNote: "",
+        createdAt: new Date().toISOString()
+      });
+      DataService.state.currentUserId = userId;
+      DataService.log(`${firstName} ${lastName}`, "seller_applied", `Submitted seller registration for ${storefrontName} (Pending Review).`);
+      DataService.save();
+      showToast("Application submitted! Awaiting administrator review.", "success");
+      navigate("seller-status");
+    }
+
+    function renderSellerStatus() {
+      const user = DataService.getCurrentUser();
+      if (!user || user.role !== "seller") return renderAccessDenied("Seller");
+      const seller = DataService.getSellerForUser(user);
+      if (!seller) return renderAccessDenied("Seller");
+
+      if (seller.status === "approved") {
+        return `
+          <section class="max-w-xl mx-auto px-4 py-16 text-center">
+            <div class="bg-white border border-[#E7DCCE] rounded-3xl p-8 shadow-xs">
+              <span class="badge badge-approved mb-3">Approved</span>
+              <h1 class="font-serif-brand text-3xl text-cocoa">Your Storefront Is Live!</h1>
+              <p class="text-sm text-muted mt-2">${escapeHtml(seller.storefrontName)} has been approved. You can now create and manage products in your Seller Dashboard.</p>
+              <button type="button" onclick="navigate('seller-dashboard')" class="btn-primary px-7 py-2.5 text-sm mt-6">Open Seller Dashboard</button>
+            </div>
+          </section>
+        `;
+      }
+
+      const stateCopy = {
+        pending: {
+          badge: "badge-pending", label: "Pending Administrator Review",
+          title: "Application Received",
+          body: `Thank you for applying to sell as ${seller.storefrontName}. Our administrator team is reviewing your bakery profile. Public product publishing remains locked until approval is granted.`
+        },
+        rejected: {
+          badge: "badge-rejected", label: "Application Not Approved",
+          title: "Application Decision",
+          body: seller.statusNote || "Your application was not approved at this time. You may update your details and resubmit for review."
+        },
+        suspended: {
+          badge: "badge-suspended", label: "Account Suspended",
+          title: "Storefront Suspended",
+          body: seller.statusNote || "Your seller account has been suspended by an administrator. Public listings are hidden and selling operations are disabled."
+        }
+      }[seller.status] || { badge: "badge-pending", label: seller.status, title: "Application Status", body: "" };
+
+      return `
+        <section class="max-w-xl mx-auto px-4 py-14">
+          <div class="bg-white border border-[#E7DCCE] rounded-3xl p-8 text-center shadow-xs">
+            <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-20 h-20 rounded-full object-cover mx-auto border border-[#E7DCCE] mb-4" />
+            <span class="badge ${stateCopy.badge} mb-3">${stateCopy.label}</span>
+            <h1 class="font-serif-brand text-3xl text-cocoa">${stateCopy.title}</h1>
+            <p class="text-sm text-muted mt-3 leading-relaxed">${escapeHtml(stateCopy.body)}</p>
+
+            <div class="bg-[#FAF5EE] border border-[#E7DCCE] rounded-2xl p-4 mt-6 text-left text-xs space-y-1.5">
+              <div><strong class="text-cocoa">Storefront:</strong> ${escapeHtml(seller.storefrontName)}</div>
+              <div><strong class="text-cocoa">Specialty:</strong> ${escapeHtml(seller.businessType)}</div>
+              <div><strong class="text-cocoa">Submitted:</strong> ${formatDate(seller.createdAt)}</div>
+              <div><strong class="text-cocoa">Product Publishing:</strong> <span class="text-berry font-semibold">Locked until Approved</span></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+              ${seller.status === "rejected" ? `<button type="button" onclick="resubmitSellerApp('${seller.id}')" class="btn-primary px-6 py-2.5 text-sm">Resubmit Application</button>` : ""}
+              <button type="button" onclick="navigate('shop')" class="btn-secondary px-5 py-2 text-sm">Browse Marketplace</button>
+              <button type="button" onclick="logoutUser()" class="btn-secondary px-5 py-2 text-sm text-berry">Sign Out</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function resubmitSellerApp(sellerId) {
+      const seller = DataService.getSellerById(sellerId);
+      if (!seller) return;
+      seller.status = "pending";
+      seller.statusNote = "";
+      DataService.log(seller.storefrontName, "seller_applied", `Resubmitted seller application for ${seller.storefrontName}.`);
+      DataService.save();
+      renderMain();
+      showToast("Application resubmitted for administrator review.", "success");
+    }
+
+    let tempProductImgData = ASSETS.cake;
+
+    function openSellerProductForm(productId = null) {
+      UI.editingProductId = productId;
+      if (productId) {
+        const p = DataService.state.products.find(x => x.id === productId);
+        tempProductImgData = p ? p.image : ASSETS.cake;
+      } else {
+        tempProductImgData = ASSETS.cake;
+      }
+      UI.sellerTab = "form";
+      renderMain();
+    }
+
+    function renderSellerDashboard() {
+      const user = DataService.getCurrentUser();
+      if (!user || user.role !== "seller") return renderAccessDenied("Approved Seller");
+      const seller = DataService.getSellerForUser(user);
+      if (!seller || seller.status !== "approved") return renderSellerStatus();
+
+      const myProducts = DataService.state.products.filter(p => p.sellerId === seller.id);
+      const activeCount = myProducts.filter(p => p.active && p.available).length;
+      const inactiveCount = myProducts.length - activeCount;
+      const myOrders = DataService.state.orders
+        .map(o => ({ order: o, group: o.sellerGroups.find(g => g.sellerId === seller.id) }))
+        .filter(x => x.group);
+
+      const editingProduct = UI.editingProductId ? myProducts.find(p => p.id === UI.editingProductId) : null;
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E7DCCE] mb-6">
+            <div class="flex items-center gap-3.5">
+              <img src="${seller.logo}" alt="${escapeHtml(seller.storefrontName)}" class="w-14 h-14 rounded-full object-cover border border-[#C68B59]/50" />
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="badge badge-approved">Approved Seller</span>
+                  <button type="button" onclick="navigate('seller', '${seller.id}')" class="text-xs text-berry hover:underline">View Public Storefront ↗</button>
+                </div>
+                <h1 class="font-serif-brand text-2xl sm:text-3xl text-cocoa mt-0.5">${escapeHtml(seller.storefrontName)}</h1>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openSellerProductForm(null)" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add Product</span>
+              </button>
+              <button type="button" onclick="logoutUser()" class="btn-secondary px-4 py-2 text-xs">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <aside class="lg:col-span-3">
+              <nav class="bg-white border border-[#E7DCCE] rounded-2xl p-2 flex lg:flex-col gap-1 overflow-x-auto">
+                ${[
+                  { id: "overview", label: "Overview", icon: "layout-dashboard" },
+                  { id: "products", label: `My Products (${myProducts.length})`, icon: "package" },
+                  { id: "form", label: editingProduct ? "Edit Product" : "Add Product", icon: "plus-circle" },
+                  { id: "storefront", label: "Storefront Profile", icon: "store" },
+                  { id: "orders", label: `Orders (${myOrders.length})`, icon: "receipt" },
+                  { id: "settings", label: "Account Settings", icon: "settings" }
+                ].map(t => `
+                  <button type="button" onclick="${t.id === "form" && !editingProduct ? "openSellerProductForm(null)" : `UI.sellerTab='${t.id}'; renderMain();`}"
+                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${UI.sellerTab === t.id ? "bg-[#3B2621] text-[#FAF5EE]" : "text-cocoa hover:bg-[#F3EAE0]"}">
+                    <i data-lucide="${t.icon}" class="w-4 h-4 shrink-0"></i><span>${t.label}</span>
+                  </button>
+                `).join("")}
+              </nav>
+            </aside>
+
+            <div class="lg:col-span-9">
+              ${UI.sellerTab === "overview" ? `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Total Products</span><strong class="block text-2xl font-serif-brand text-cocoa mt-1">${myProducts.length}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Active Listings</span><strong class="block text-2xl font-serif-brand text-[#225E36] mt-1">${activeCount}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Inactive / Hidden</span><strong class="block text-2xl font-serif-brand text-muted mt-1">${inactiveCount}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Orders Received</span><strong class="block text-2xl font-serif-brand text-berry mt-1">${myOrders.length}</strong></div>
+                </div>
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6">
+                  <h2 class="font-serif-brand text-xl text-cocoa mb-3">Quick Actions</h2>
+                  <p class="text-sm text-muted mb-4">Manage your catalogue, update your storefront story, or check incoming customer orders.</p>
+                  <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="openSellerProductForm(null)" class="btn-primary px-5 py-2 text-xs">Create New Bake</button>
+                    <button type="button" onclick="UI.sellerTab='products'; renderMain();" class="btn-secondary px-5 py-2 text-xs">Manage Listings</button>
+                    <button type="button" onclick="UI.sellerTab='storefront'; renderMain();" class="btn-secondary px-5 py-2 text-xs">Edit Storefront</button>
+                  </div>
+                </div>
+              ` : UI.sellerTab === "products" ? `
+                ${myProducts.length === 0 ? `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-10 text-center">
+                    <h3 class="font-serif-brand text-2xl text-cocoa">No products listed yet</h3>
+                    <p class="text-sm text-muted mt-1">Add your first cake, loaf, or pastry box to appear in the marketplace.</p>
+                    <button type="button" onclick="openSellerProductForm(null)" class="btn-primary px-6 py-2.5 text-sm mt-4">Add First Product</button>
+                  </div>
+                ` : `
+                  <div class="space-y-3">
+                    ${myProducts.map(p => `
+                      <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                        <img src="${p.image}" alt="${escapeHtml(p.name)}" class="w-20 h-16 rounded-xl object-cover border border-[#E7DCCE] shrink-0" />
+                        <div class="flex-1 min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-serif-brand text-base text-cocoa font-semibold">${escapeHtml(p.name)}</h3>
+                            <span class="badge ${p.active && p.available ? "badge-approved" : "badge-suspended"}">${p.active && p.available ? "Live" : "Hidden / Unavailable"}</span>
+                          </div>
+                          <p class="text-xs text-muted mt-0.5">${escapeHtml(p.category)} · <strong class="text-cocoa">${formatZAR(p.price)}</strong></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button type="button" onclick="navigate('product', '${p.id}')" class="btn-secondary px-3 py-1.5 text-xs">Preview</button>
+                          <button type="button" onclick="openSellerProductForm('${p.id}')" class="btn-secondary px-3 py-1.5 text-xs">Edit</button>
+                          <button type="button" onclick="toggleSellerProduct('${p.id}')" class="btn-secondary px-3 py-1.5 text-xs">${p.active && p.available ? "Deactivate" : "Activate"}</button>
+                          <button type="button" onclick="confirmDeleteProduct('${p.id}')" class="px-3 py-1.5 text-xs rounded-full border border-[#D48C94] text-berry hover:bg-[#FCE8EA]">Delete</button>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              ` : UI.sellerTab === "form" ? `
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6">
+                  <h2 class="font-serif-brand text-2xl text-cocoa mb-5">${editingProduct ? "Edit Product" : "Add New Product"}</h2>
+                  <form onsubmit="saveSellerProduct(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Product Name *</label>
+                        <input type="text" required id="pf-name" value="${escapeHtml(editingProduct?.name || "")}" class="mfw-input" placeholder="e.g., Honey Lavender Victoria Sponge" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Category *</label>
+                        <select id="pf-cat" class="mfw-input">
+                          ${CATEGORIES.map(c => `<option value="${c.id}" ${editingProduct?.category === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Price (ZAR) *</label>
+                        <input type="number" required min="1" step="1" id="pf-price" value="${editingProduct ? editingProduct.price : ""}" class="mfw-input" placeholder="280" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Availability *</label>
+                        <select id="pf-avail" class="mfw-input">
+                          <option value="true" ${!editingProduct || editingProduct.available ? "selected" : ""}>Available for Purchase</option>
+                          <option value="false" ${editingProduct && !editingProduct.available ? "selected" : ""}>Unavailable / Sold Out</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-cocoa mb-1">Short Summary</label>
+                      <input type="text" id="pf-short" value="${escapeHtml(editingProduct?.shortDescription || "")}" class="mfw-input" placeholder="One-line highlight shown on product cards" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-cocoa mb-1">Full Description *</label>
+                      <textarea required id="pf-desc" rows="3" class="mfw-input" placeholder="Ingredients, tasting notes, serving size...">${escapeHtml(editingProduct?.description || "")}</textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Preparation / Collection Info</label>
+                        <input type="text" id="pf-prep" value="${escapeHtml(editingProduct?.prepInfo || "")}" class="mfw-input" placeholder="e.g., 24 hours advance notice" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-cocoa mb-1">Dietary / Allergen Info</label>
+                        <input type="text" id="pf-allergens" value="${escapeHtml(editingProduct?.allergens || "")}" class="mfw-input" placeholder="e.g., Wheat, Dairy, Eggs" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-cocoa mb-2">Product Image (Upload or Select Editorial Preset)</label>
+                      <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <img id="pf-img-preview" src="${tempProductImgData}" alt="Product preview" class="w-32 h-24 rounded-xl object-cover border border-[#E7DCCE] shrink-0" />
+                        <div class="flex-1 space-y-2 w-full">
+                          <input type="file" accept="image/jpeg,image/png,image/webp" onchange="handleImageFileInput(this, 'pf-img-preview', (d) => tempProductImgData = d)" class="mfw-input text-xs" />
+                          <div class="flex flex-wrap gap-1.5">
+                            ${PRODUCT_PRESET_IMAGES.map(pr => `
+                              <button type="button" onclick="tempProductImgData='${pr.src}'; document.getElementById('pf-img-preview').src='${pr.src}';" class="text-[11px] px-2.5 py-1 rounded-full bg-[#F3EAE0] hover:bg-[#D48C94]/30 text-cocoa">${pr.label.split(" ")[0]}</button>
+                            `).join("")}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-[#F3EAE0]">
+                      <button type="button" onclick="UI.editingProductId=null; UI.sellerTab='products'; renderMain();" class="btn-secondary px-5 py-2 text-sm">Cancel</button>
+                      <button type="submit" class="btn-primary px-6 py-2 text-sm">${editingProduct ? "Save Changes" : "Publish Product"}</button>
+                    </div>
+                  </form>
+                </div>
+              ` : UI.sellerTab === "storefront" ? `
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6">
+                  <h2 class="font-serif-brand text-2xl text-cocoa mb-4">Storefront Profile</h2>
+                  <form onsubmit="saveSellerStorefront(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div><label class="block text-xs font-semibold text-cocoa mb-1">Storefront Name *</label><input type="text" required id="sf-name" value="${escapeHtml(seller.storefrontName)}" class="mfw-input" /></div>
+                      <div><label class="block text-xs font-semibold text-cocoa mb-1">Specialty / Business Type *</label><input type="text" required id="sf-type" value="${escapeHtml(seller.businessType)}" class="mfw-input" /></div>
+                      <div><label class="block text-xs font-semibold text-cocoa mb-1">Location *</label><input type="text" required id="sf-loc" value="${escapeHtml(seller.location || "")}" class="mfw-input" /></div>
+                      <div><label class="block text-xs font-semibold text-cocoa mb-1">Public Collection / Contact Note</label><input type="text" id="sf-contact" value="${escapeHtml(seller.publicContact || "")}" class="mfw-input" /></div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-cocoa mb-1">Storefront Description *</label>
+                      <textarea required id="sf-desc" rows="3" class="mfw-input">${escapeHtml(seller.description)}</textarea>
+                    </div>
+                    <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Update Storefront</button>
+                  </form>
+                </div>
+              ` : UI.sellerTab === "orders" ? `
+                ${myOrders.length === 0 ? `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-10 text-center">
+                    <p class="font-serif-brand text-xl text-cocoa">No orders received yet</p>
+                    <p class="text-sm text-muted mt-1">Customer orders containing your products will appear here automatically.</p>
+                  </div>
+                ` : `
+                  <div class="space-y-4">
+                    ${myOrders.map(({ order, group }) => `
+                      <div class="bg-white border border-[#E7DCCE] rounded-2xl p-5">
+                        <div class="flex flex-wrap justify-between gap-2 pb-3 border-b border-[#F3EAE0]">
+                          <div><strong class="text-sm text-cocoa">${escapeHtml(order.id)}</strong> <span class="text-xs text-muted">· ${escapeHtml(order.customerName)} · ${formatDate(order.createdAt)}</span></div>
+                          <span class="font-semibold text-sm text-berry">${formatZAR(group.subtotal)}</span>
+                        </div>
+                        <div class="mt-3 text-xs space-y-1">
+                          ${group.items.map(it => `<div class="flex justify-between text-muted"><span>${it.quantity} × ${escapeHtml(it.name)}</span><span>${formatZAR(it.price * it.quantity)}</span></div>`).join("")}
+                          <p class="pt-2 text-cocoa"><strong>Fulfillment:</strong> ${escapeHtml(group.fulfillment)} ${group.address ? `· ${escapeHtml(group.address)}` : ""}</p>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              ` : `
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 max-w-md space-y-3 text-sm">
+                  <h2 class="font-serif-brand text-xl text-cocoa">Account Settings</h2>
+                  <p class="text-xs text-muted">Private account details are never exposed on your public storefront.</p>
+                  <div class="text-xs space-y-1.5 pt-2">
+                    <div><strong class="text-cocoa">Owner:</strong> ${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}</div>
+                    <div><strong class="text-cocoa">Account Email:</strong> ${escapeHtml(user.email)}</div>
+                    <div><strong class="text-cocoa">Account Phone:</strong> ${escapeHtml(user.phone || "—")}</div>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function saveSellerProduct(e) {
+      e.preventDefault();
+      const user = DataService.getCurrentUser();
+      const seller = DataService.getSellerForUser(user);
+      if (!seller || seller.status !== "approved") {
+        showToast("Only approved sellers can publish products.", "error"); return;
+      }
+      const payload = {
+        name: document.getElementById("pf-name").value.trim(),
+        category: document.getElementById("pf-cat").value,
+        price: Number(document.getElementById("pf-price").value),
+        available: document.getElementById("pf-avail").value === "true",
+        shortDescription: document.getElementById("pf-short").value.trim(),
+        description: document.getElementById("pf-desc").value.trim(),
+        prepInfo: document.getElementById("pf-prep").value.trim(),
+        allergens: document.getElementById("pf-allergens").value.trim(),
+        image: tempProductImgData || ASSETS.cake
+      };
+
+      if (UI.editingProductId) {
+        const existing = DataService.state.products.find(p => p.id === UI.editingProductId && p.sellerId === seller.id);
+        if (!existing) { showToast("You can only edit your own products.", "error"); return; }
+        Object.assign(existing, payload);
+        DataService.log(seller.storefrontName, "product_updated", `Updated product "${payload.name}".`);
+        showToast("Product updated.", "success");
+      } else {
+        DataService.state.products.unshift({
+          id: "prd-" + Date.now(),
+          sellerId: seller.id,
+          ...payload,
+          active: true,
+          featured: false,
+          tags: [payload.category],
+          createdAt: new Date().toISOString()
+        });
+        DataService.log(seller.storefrontName, "product_created", `Published new product "${payload.name}" (${formatZAR(payload.price)}).`);
+        showToast("Product published to the marketplace!", "success");
+      }
+      UI.editingProductId = null;
+      UI.sellerTab = "products";
+      DataService.save();
+      renderMain();
+    }
+
+    function toggleSellerProduct(productId) {
+      const seller = DataService.getSellerForUser(DataService.getCurrentUser());
+      const p = DataService.state.products.find(x => x.id === productId && seller && x.sellerId === seller.id);
+      if (!p) { showToast("Unauthorized action.", "error"); return; }
+      const next = !(p.active && p.available);
+      p.active = next;
+      p.available = next;
+      DataService.save();
+      renderMain();
+      showToast(next ? `"${p.name}" is now live in the marketplace.` : `"${p.name}" hidden from the marketplace.`, "info");
+    }
+
+    function confirmDeleteProduct(productId) {
+      const seller = DataService.getSellerForUser(DataService.getCurrentUser());
+      const p = DataService.state.products.find(x => x.id === productId && seller && x.sellerId === seller.id);
+      if (!p) return;
+      openModal(`
+        <h3 class="font-serif-brand text-xl text-cocoa mb-2">Delete Product?</h3>
+        <p class="text-sm text-muted mb-5">Are you sure you want to permanently remove <strong>${escapeHtml(p.name)}</strong> from your catalogue?</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="btn-secondary px-4 py-2 text-sm">Cancel</button>
+          <button type="button" onclick="executeDeleteProduct('${p.id}')" class="btn-primary px-5 py-2 text-sm">Delete Product</button>
+        </div>
+      `);
+    }
+
+    function executeDeleteProduct(productId) {
+      const seller = DataService.getSellerForUser(DataService.getCurrentUser());
+      const p = DataService.state.products.find(x => x.id === productId && seller && x.sellerId === seller.id);
+      if (!p) return;
+      DataService.state.products = DataService.state.products.filter(x => x.id !== productId);
+      DataService.state.cart = DataService.state.cart.filter(c => c.productId !== productId);
+      DataService.log(seller.storefrontName, "product_deleted", `Deleted product "${p.name}".`);
+      DataService.save();
+      closeModal();
+      renderApp();
+      showToast("Product removed.", "info");
+    }
+
+    function saveSellerStorefront(e) {
+      e.preventDefault();
+      const seller = DataService.getSellerForUser(DataService.getCurrentUser());
+      if (!seller) return;
+      seller.storefrontName = document.getElementById("sf-name").value.trim();
+      seller.businessType = document.getElementById("sf-type").value.trim();
+      seller.location = document.getElementById("sf-loc").value.trim();
+      seller.publicContact = document.getElementById("sf-contact").value.trim();
+      seller.description = document.getElementById("sf-desc").value.trim();
+      DataService.save();
+      renderMain();
+      showToast("Storefront profile updated.", "success");
+    }
+
+    /* ============================================================
+       11. ADMINISTRATOR DASHBOARD
+       ============================================================ */
+    function renderAdminDashboard() {
+      const user = DataService.getCurrentUser();
+      if (!user || user.role !== "admin") return renderAccessDenied("Administrator");
+
+      const customers = DataService.state.users.filter(u => u.role === "customer");
+      const sellers = DataService.state.sellers;
+      const pendingApps = sellers.filter(s => s.status === "pending");
+      const approvedSellers = sellers.filter(s => s.status === "approved");
+      const suspendedSellers = sellers.filter(s => s.status === "suspended");
+      const products = DataService.state.products;
+      const activeProducts = DataService.getPublicProducts();
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E7DCCE] mb-6">
+            <div>
+              <span class="badge bg-[#3B2621] text-[#FAF5EE] mb-1">Administrator Console</span>
+              <h1 class="font-serif-brand text-2xl sm:text-3xl text-cocoa">Marketplace Operations & Governance</h1>
+            </div>
+            <button type="button" onclick="logoutUser()" class="btn-secondary px-4 py-2 text-xs self-start sm:self-auto">Sign Out</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <aside class="lg:col-span-3">
+              <nav class="bg-white border border-[#E7DCCE] rounded-2xl p-2 flex lg:flex-col gap-1 overflow-x-auto">
+                ${[
+                  { id: "overview", label: "Dashboard", icon: "layout-grid" },
+                  { id: "applications", label: `Seller Applications (${pendingApps.length})`, icon: "clipboard-check" },
+                  { id: "sellers", label: `Sellers (${sellers.length})`, icon: "store" },
+                  { id: "customers", label: `Customers (${customers.length})`, icon: "users" },
+                  { id: "products", label: `Products (${products.length})`, icon: "package-search" },
+                  { id: "activity", label: "Marketplace Activity", icon: "activity" }
+                ].map(t => `
+                  <button type="button" onclick="UI.adminTab='${t.id}'; renderMain();"
+                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${UI.adminTab === t.id ? "bg-[#3B2621] text-[#FAF5EE]" : "text-cocoa hover:bg-[#F3EAE0]"}">
+                    <i data-lucide="${t.icon}" class="w-4 h-4 shrink-0"></i><span>${t.label}</span>
+                  </button>
+                `).join("")}
+              </nav>
+            </aside>
+
+            <div class="lg:col-span-9">
+              ${UI.adminTab === "overview" ? `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Pending Applications</span><strong class="block text-2xl font-serif-brand text-[#8A5A12] mt-1">${pendingApps.length}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Approved Sellers</span><strong class="block text-2xl font-serif-brand text-[#225E36] mt-1">${approvedSellers.length}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Suspended Sellers</span><strong class="block text-2xl font-serif-brand text-muted mt-1">${suspendedSellers.length}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4"><span class="text-xs text-muted">Total Customers</span><strong class="block text-2xl font-serif-brand text-cocoa mt-1">${customers.length}</strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4 col-span-2"><span class="text-xs text-muted">Marketplace Products (Active / Total)</span><strong class="block text-2xl font-serif-brand text-cocoa mt-1">${activeProducts.length} <span class="text-base text-muted font-sans font-normal">/ ${products.length}</span></strong></div>
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4 col-span-2"><span class="text-xs text-muted">Recorded Demo Orders</span><strong class="block text-2xl font-serif-brand text-berry mt-1">${DataService.state.orders.length}</strong></div>
+                </div>
+                ${pendingApps.length > 0 ? `
+                  <div class="bg-[#FBF1DF]/70 border border-[#E7DCCE] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h2 class="font-serif-brand text-lg text-cocoa">${pendingApps.length} seller ${pendingApps.length === 1 ? "application awaits" : "applications await"} your review</h2>
+                      <p class="text-xs text-muted mt-0.5">Review bakery details before granting storefront access.</p>
+                    </div>
+                    <button type="button" onclick="UI.adminTab='applications'; renderMain();" class="btn-primary px-5 py-2 text-xs shrink-0">Review Queue</button>
+                  </div>
+                ` : `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-6 text-sm text-muted">All seller applications have been reviewed.</div>
+                `}
+              ` : UI.adminTab === "applications" ? `
+                ${pendingApps.length === 0 ? `
+                  <div class="bg-white border border-[#E7DCCE] rounded-2xl p-10 text-center">
+                    <i data-lucide="check-circle-2" class="w-9 h-9 text-[#225E36] mx-auto mb-2"></i>
+                    <h3 class="font-serif-brand text-xl text-cocoa">No Pending Applications</h3>
+                    <p class="text-sm text-muted mt-1">New seller registrations will appear here for review.</p>
+                  </div>
+                ` : `
+                  <div class="space-y-4">
+                    ${pendingApps.map(s => {
+                      const owner = DataService.state.users.find(u => u.id === s.userId);
+                      return `
+                        <div class="bg-white border border-[#E7DCCE] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div class="flex items-center gap-3.5">
+                            <img src="${s.logo}" alt="${escapeHtml(s.storefrontName)}" class="w-14 h-14 rounded-full object-cover border border-[#E7DCCE]" />
+                            <div>
+                              <span class="badge badge-pending mb-1">Pending Review</span>
+                              <h3 class="font-serif-brand text-lg text-cocoa">${escapeHtml(s.storefrontName)}</h3>
+                              <p class="text-xs text-muted">${escapeHtml(s.businessType)} · Applicant: ${owner ? escapeHtml(`${owner.firstName} ${owner.lastName}`) : "—"}</p>
+                            </div>
+                          </div>
+                          <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="openApplicationReviewModal('${s.id}')" class="btn-primary px-4 py-2 text-xs">Review Details</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                `}
+              ` : UI.adminTab === "sellers" ? `
+                <div class="space-y-3">
+                  ${sellers.map(s => {
+                    const pCount = products.filter(p => p.sellerId === s.id).length;
+                    return `
+                      <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                          <img src="${s.logo}" alt="${escapeHtml(s.storefrontName)}" class="w-12 h-12 rounded-full object-cover border border-[#E7DCCE]" />
+                          <div>
+                            <div class="flex items-center gap-2">
+                              <h3 class="font-serif-brand text-base font-semibold text-cocoa">${escapeHtml(s.storefrontName)}</h3>
+                              <span class="badge badge-${s.status}">${s.status}</span>
+                            </div>
+                            <p class="text-xs text-muted">${escapeHtml(s.location || "")} · ${pCount} products</p>
+                          </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                          <button type="button" onclick="openApplicationReviewModal('${s.id}')" class="btn-secondary px-3 py-1.5 text-xs">Inspect</button>
+                          ${s.status !== "approved" ? `<button type="button" onclick="confirmSellerStatusChange('${s.id}', 'approved')" class="btn-primary px-3 py-1.5 text-xs">Approve</button>` : ""}
+                          ${s.status === "approved" ? `<button type="button" onclick="confirmSellerStatusChange('${s.id}', 'suspended')" class="px-3 py-1.5 text-xs rounded-full border border-[#D48C94] text-berry hover:bg-[#FCE8EA]">Suspend</button>` : ""}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : UI.adminTab === "customers" ? `
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                      <thead class="bg-[#FAF5EE] border-b border-[#E7DCCE] text-muted uppercase tracking-wider">
+                        <tr><th class="px-4 py-3">Customer</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Joined</th><th class="px-4 py-3">Orders</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-[#F3EAE0]">
+                        ${customers.map(c => {
+                          const oCount = DataService.state.orders.filter(o => o.customerId === c.id).length;
+                          return `<tr>
+                            <td class="px-4 py-3 font-semibold text-cocoa">${escapeHtml(c.firstName)} ${escapeHtml(c.lastName)}</td>
+                            <td class="px-4 py-3 text-muted">${escapeHtml(c.email)}</td>
+                            <td class="px-4 py-3 text-muted">${formatDate(c.createdAt)}</td>
+                            <td class="px-4 py-3 text-cocoa">${oCount}</td>
+                          </tr>`;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : UI.adminTab === "products" ? `
+                <div class="space-y-3">
+                  ${products.map(p => {
+                    const seller = DataService.getSellerById(p.sellerId);
+                    return `
+                      <div class="bg-white border border-[#E7DCCE] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                          <img src="${p.image}" alt="${escapeHtml(p.name)}" class="w-16 h-14 rounded-xl object-cover border border-[#E7DCCE]" />
+                          <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                              <h3 class="font-serif-brand text-base text-cocoa font-semibold">${escapeHtml(p.name)}</h3>
+                              <span class="badge ${p.active ? "badge-approved" : "badge-rejected"}">${p.active ? "Active" : "Disabled by Admin"}</span>
+                            </div>
+                            <p class="text-xs text-muted">Seller: <strong class="text-cocoa">${seller ? escapeHtml(seller.storefrontName) : "Unknown"}</strong> · ${formatZAR(p.price)} · ${escapeHtml(p.category)}</p>
+                          </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                          <button type="button" onclick="navigate('product', '${p.id}')" class="btn-secondary px-3 py-1.5 text-xs">View</button>
+                          <button type="button" onclick="confirmAdminToggleProduct('${p.id}')" class="px-3 py-1.5 text-xs rounded-full border border-[#D48C94] text-berry hover:bg-[#FCE8EA]">
+                            ${p.active ? "Disable Listing" : "Restore Listing"}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `
+                <div class="bg-white border border-[#E7DCCE] rounded-2xl p-5 space-y-3">
+                  <h2 class="font-serif-brand text-xl text-cocoa">Recent Marketplace Activity</h2>
+                  <div class="divide-y divide-[#F3EAE0]">
+                    ${DataService.state.activityLog.map(a => `
+                      <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                        <div><strong class="text-cocoa">${escapeHtml(a.actor)}</strong> <span class="text-muted">— ${escapeHtml(a.message)}</span></div>
+                        <span class="text-[11px] text-muted shrink-0">${formatDate(a.timestamp)}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openApplicationReviewModal(sellerId) {
+      const s = DataService.getSellerById(sellerId);
+      if (!s) return;
+      const owner = DataService.state.users.find(u => u.id === s.userId);
+      openModal(`
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <img src="${s.logo}" alt="${escapeHtml(s.storefrontName)}" class="w-14 h-14 rounded-full object-cover border border-[#E7DCCE]" />
+            <div>
+              <span class="badge badge-${s.status}">${s.status}</span>
+              <h3 class="font-serif-brand text-2xl text-cocoa mt-0.5">${escapeHtml(s.storefrontName)}</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-muted hover:text-cocoa">✕</button>
+        </div>
+        <div class="space-y-3 text-xs bg-[#FAF5EE] p-4 rounded-xl border border-[#E7DCCE] mb-4">
+          <div><strong class="text-cocoa">Applicant:</strong> ${owner ? escapeHtml(`${owner.firstName} ${owner.lastName} (${owner.email} · ${owner.phone || "No phone"})`) : "—"}</div>
+          <div><strong class="text-cocoa">Business Name:</strong> ${escapeHtml(s.businessName)}</div>
+          <div><strong class="text-cocoa">Specialty:</strong> ${escapeHtml(s.businessType)}</div>
+          <div><strong class="text-cocoa">Location:</strong> ${escapeHtml(s.location || "—")}</div>
+          <div><strong class="text-cocoa">Public Contact:</strong> ${escapeHtml(s.publicContact || "—")}</div>
+          <div><strong class="text-cocoa">Description:</strong><p class="text-muted mt-1 leading-relaxed">${escapeHtml(s.description)}</p></div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-cocoa mb-1">Admin Decision Note (optional for approval, recommended for rejection/suspension)</label>
+          <input type="text" id="admin-decision-note" value="${escapeHtml(s.statusNote || "")}" class="mfw-input text-xs" placeholder="Reason or welcome note..." />
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="btn-secondary px-4 py-2 text-xs">Close</button>
+          ${s.status !== "rejected" ? `<button type="button" onclick="applySellerStatus('${s.id}', 'rejected')" class="px-4 py-2 text-xs rounded-full border border-[#D48C94] text-berry hover:bg-[#FCE8EA]">Reject</button>` : ""}
+          ${s.status === "approved" ? `<button type="button" onclick="applySellerStatus('${s.id}', 'suspended')" class="btn-secondary px-4 py-2 text-xs">Suspend</button>` : ""}
+          ${s.status !== "approved" ? `<button type="button" onclick="applySellerStatus('${s.id}', 'approved')" class="btn-primary px-5 py-2 text-xs">Approve Seller</button>` : ""}
+        </div>
+      `);
+    }
+
+    function confirmSellerStatusChange(sellerId, nextStatus) {
+      const s = DataService.getSellerById(sellerId);
+      if (!s) return;
+      openModal(`
+        <h3 class="font-serif-brand text-xl text-cocoa mb-2">Confirm Seller ${nextStatus === "approved" ? "Approval" : "Suspension"}</h3>
+        <p class="text-sm text-muted mb-4">Are you sure you want to set <strong>${escapeHtml(s.storefrontName)}</strong> to <strong>${nextStatus}</strong>?</p>
+        <input type="text" id="admin-decision-note" class="mfw-input text-xs mb-4" placeholder="Optional audit note..." />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="btn-secondary px-4 py-2 text-xs">Cancel</button>
+          <button type="button" onclick="applySellerStatus('${s.id}', '${nextStatus}')" class="btn-primary px-5 py-2 text-xs">Confirm</button>
+        </div>
+      `);
+    }
+
+    function applySellerStatus(sellerId, nextStatus) {
+      const s = DataService.getSellerById(sellerId);
+      if (!s) return;
+      const note = document.getElementById("admin-decision-note")?.value.trim() || "";
+      s.status = nextStatus;
+      s.statusNote = note;
+      DataService.log("Administrator", "seller_" + nextStatus, `Set ${s.storefrontName} status to ${nextStatus.toUpperCase()}${note ? ` (${note})` : ""}.`);
+      DataService.save();
+      closeModal();
+      renderApp();
+      showToast(`${s.storefrontName} is now ${nextStatus}.`, nextStatus === "approved" ? "success" : "info");
+    }
+
+    function confirmAdminToggleProduct(productId) {
+      const p = DataService.state.products.find(x => x.id === productId);
+      if (!p) return;
+      const action = p.active ? "disable" : "restore";
+      openModal(`
+        <h3 class="font-serif-brand text-xl text-cocoa mb-2">${p.active ? "Disable Marketplace Listing?" : "Restore Listing?"}</h3>
+        <p class="text-sm text-muted mb-5">Confirm you want to ${action} <strong>${escapeHtml(p.name)}</strong>. ${p.active ? "Disabled products are immediately hidden from customers." : "Restored products become visible if available."}</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="btn-secondary px-4 py-2 text-xs">Cancel</button>
+          <button type="button" onclick="executeAdminToggleProduct('${p.id}')" class="btn-primary px-5 py-2 text-xs">Confirm</button>
+        </div>
+      `);
+    }
+
+    function executeAdminToggleProduct(productId) {
+      const p = DataService.state.products.find(x => x.id === productId);
+      if (!p) return;
+      p.active = !p.active;
+      DataService.log("Administrator", "product_moderated", `${p.active ? "Restored" : "Disabled"} listing "${p.name}".`);
+      DataService.save();
+      closeModal();
+      renderApp();
+      showToast(`Listing "${p.name}" ${p.active ? "restored" : "disabled"}.`, "info");
+    }
+
+    /* ============================================================
+       12. COLLAPSIBLE MVP DEMO GUIDE (FOR EASY ACCEPTANCE TESTING)
+       ============================================================ */
+    function renderDemoHelper() {
+      const user = DataService.getCurrentUser();
+      const label = !user ? "Guest" : user.role === "admin" ? "Admin" : user.role === "seller" ? `Seller (${DataService.getSellerForUser(user)?.status})` : `Customer`;
+      const container = document.getElementById("demo-helper");
+
+      if (!UI.demoHelperOpen) {
+        container.innerHTML = `
+          <button type="button" onclick="UI.demoHelperOpen=true; renderDemoHelper();"
+            class="bg-[#3B2621] text-[#FAF5EE] px-3.5 py-2 rounded-full shadow-lg text-xs font-medium inline-flex items-center gap-2 border border-[#C68B59]/40 hover:opacity-95">
+            <span class="w-2 h-2 rounded-full bg-[#D48C94]"></span>
+            <span>MVP Demo: ${escapeHtml(label)}</span>
+          </button>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white border border-[#E7DCCE] rounded-2xl shadow-2xl p-4 w-72 text-xs space-y-3">
+          <div class="flex items-center justify-between border-b border-[#F3EAE0] pb-2">
+            <strong class="text-cocoa font-semibold">MVP Role & Demo Switcher</strong>
+            <button type="button" onclick="UI.demoHelperOpen=false; renderDemoHelper();" class="text-muted hover:text-cocoa">✕</button>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">Switch roles instantly to test all acceptance journeys, or register new accounts from scratch.</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button type="button" onclick="quickSwitchRole(null)" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${!user ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Guest Visitor</button>
+            <button type="button" onclick="quickSwitchRole('usr-cust-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-cust-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Customer · Thandi Mokoena</button>
+            <button type="button" onclick="quickSwitchRole('usr-seller-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-seller-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Approved Seller · Precious (Studio)</button>
+            <button type="button" onclick="quickSwitchRole('usr-seller-4')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-seller-4" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Pending Seller · Karoo Honey & Rye</button>
+            <button type="button" onclick="quickSwitchRole('usr-admin-1')" class="text-left px-3 py-1.5 rounded-lg hover:bg-[#F3EAE0] ${user?.id === "usr-admin-1" ? "bg-[#F3EAE0] font-semibold text-berry" : "text-cocoa"}">Administrator · Provisioned Admin</button>
+          </div>
+          <div class="pt-2 border-t border-[#F3EAE0] flex items-center justify-between">
+            <button type="button" onclick="DataService.reset(); UI.demoHelperOpen=false; navigate('home'); showToast('Demo data reset to initial state.', 'info');" class="text-[11px] text-berry hover:underline">Reset Demo Data</button>
+            <span class="text-[10px] text-muted">Local MVP State</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       13. MAIN RENDER PIPELINE
+       ============================================================ */
+    function renderMain() {
+      const main = document.getElementById("app-main");
+      let html = "";
+      switch (UI.route) {
+        case "home": html = renderHome(); break;
+        case "shop": html = renderShop(); break;
+        case "product": html = renderProductDetail(UI.routeParam); break;
+        case "sellers": html = renderSellers(); break;
+        case "seller": html = renderSellerStorefront(UI.routeParam); break;
+        case "about": html = renderAbout(); break;
+        case "contact": html = renderContact(); break;
+        case "auth": html = renderAuth(); break;
+        case "account": html = renderCustomerAccount(); break;
+        case "cart": html = renderCart(); break;
+        case "checkout": html = renderCheckout(); break;
+        case "seller-apply": html = renderSellerApply(); break;
+        case "seller-status": html = renderSellerStatus(); break;
+        case "seller-dashboard": html = renderSellerDashboard(); break;
+        case "admin": html = renderAdminDashboard(); break;
+        default: html = renderHome();
+      }
+      main.innerHTML = html;
+      if (window.lucide) lucide.createIcons();
+      if (UI.route === "home") setupHeroScrollExperience();
+    }
+
+    function renderApp() {
+      renderHeader();
+      renderMain();
+      renderFooter();
+      renderDemoHelper();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      DataService.init();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
