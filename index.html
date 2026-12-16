@@ -154,12 +154,12 @@
     /* Sticky Scroll-Scrubbed Cinema Hero Stage */
     .hero-cinema-track {
       position: relative;
-      height: 260vh;
+      height: 165vh;
       background-color: #2B1C18;
     }
     @media (max-width: 767px) {
       .hero-cinema-track {
-        height: 220vh;
+        height: 150vh;
       }
     }
     .hero-cinema-sticky {
@@ -199,8 +199,8 @@
       justify-content: flex-end;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(10px);
+      transition: opacity 140ms ease-out, transform 180ms ease-out;
       will-change: opacity, transform;
     }
     .hero-beat.is-active {
@@ -1046,7 +1046,7 @@
     }
 
     function updateHeroBeats(p) {
-      const beatIndex = p < 0.30 ? 1 : (p < 0.64 ? 2 : 3);
+      const beatIndex = p < 0.24 ? 1 : (p < 0.58 ? 2 : 3);
       if (beatIndex !== heroCinema.lastBeat) {
         heroCinema.lastBeat = beatIndex;
         document.querySelectorAll(".hero-beat").forEach((el) => {
@@ -1095,30 +1095,28 @@
         }
         drawCoverImage(ctx, frameImg, w, h, 1.01, 1);
       } else {
-        // Mode 2: Built-in 3-keyframe scroll-scrubbed crossfade + sunlit flour particles
+        // Mode 2: Built-in 3-keyframe 1:1 scroll-scrubbed crossfade + instant sunlit flour particles
         const [f1, f2, f3] = heroCinema.keyframes;
         if (reducedMotion) {
           drawCoverImage(ctx, f1, w, h, 1.0, 1);
-        } else if (p < 0.42) {
-          const t = Math.min(1, Math.max(0, p / 0.42));
-          const ease = t * t * (3 - 2 * t);
-          drawCoverImage(ctx, f1, w, h, 1.0 + ease * 0.028, 1);
-          if (ease > 0.01) drawCoverImage(ctx, f2, w, h, 1.01 + ease * 0.022, ease);
-        } else if (p < 0.78) {
-          const t = Math.min(1, Math.max(0, (p - 0.42) / 0.36));
-          const ease = t * t * (3 - 2 * t);
-          drawCoverImage(ctx, f2, w, h, 1.032 + ease * 0.02, 1);
-          if (ease > 0.01) drawCoverImage(ctx, f3, w, h, 1.02 + ease * 0.035, ease);
+        } else if (p < 0.34) {
+          const t = Math.min(1, Math.max(0, p / 0.34));
+          drawCoverImage(ctx, f1, w, h, 1.0 + t * 0.03, 1);
+          if (t > 0.01) drawCoverImage(ctx, f2, w, h, 1.01 + t * 0.025, t);
+        } else if (p < 0.68) {
+          const t = Math.min(1, Math.max(0, (p - 0.34) / 0.34));
+          drawCoverImage(ctx, f2, w, h, 1.035 + t * 0.02, 1);
+          if (t > 0.01) drawCoverImage(ctx, f3, w, h, 1.025 + t * 0.035, t);
         } else {
-          const t = Math.min(1, Math.max(0, (p - 0.78) / 0.22));
-          drawCoverImage(ctx, f3, w, h, 1.055 + t * 0.015, 1);
+          const t = Math.min(1, Math.max(0, (p - 0.68) / 0.32));
+          drawCoverImage(ctx, f3, w, h, 1.06 + t * 0.015, 1);
         }
 
-        // Live sunlit flour-dust particles during the flour-toss beats (0.42 -> 0.98)
-        if (!reducedMotion && p > 0.42) {
-          const intensity = p < 0.66
-            ? (p - 0.42) / 0.24
-            : Math.max(0.28, 1 - (p - 0.66) / 0.45);
+        // Live sunlit flour-dust particles kicking in early (0.28 -> 1.0)
+        if (!reducedMotion && p > 0.28) {
+          const intensity = p < 0.54
+            ? (p - 0.28) / 0.26
+            : Math.max(0.35, 1 - (p - 0.54) / 0.75);
           ctx.save();
           for (let i = 0; i < heroCinema.particles.length; i++) {
             const pt = heroCinema.particles[i];
@@ -1182,7 +1180,11 @@
       };
 
       const onScroll = () => {
-        heroCinema.targetProgress = computeHeroScrollProgress();
+        const p = computeHeroScrollProgress();
+        heroCinema.targetProgress = p;
+        heroCinema.currentProgress = p;
+        renderHeroCinemaCanvas(p, reducedMotion);
+        updateHeroBeats(reducedMotion ? 1 : p);
       };
 
       heroCinema.scrollHandler = onScroll;
@@ -1204,16 +1206,12 @@
 
       if (reducedMotion) return;
 
+      // Lightweight rAF loop strictly for animating live flour particles while in the hero viewport
       const tick = () => {
         if (!heroCinema.active) return;
-        const diff = heroCinema.targetProgress - heroCinema.currentProgress;
-        if (Math.abs(diff) > 0.0005) {
-          heroCinema.currentProgress += diff * 0.16;
-        } else {
-          heroCinema.currentProgress = heroCinema.targetProgress;
+        if (heroCinema.currentProgress > 0.28 && heroCinema.currentProgress < 1.0) {
+          renderHeroCinemaCanvas(heroCinema.currentProgress, false);
         }
-        renderHeroCinemaCanvas(heroCinema.currentProgress, false);
-        updateHeroBeats(heroCinema.currentProgress);
         heroCinema.rafId = requestAnimationFrame(tick);
       };
       heroCinema.rafId = requestAnimationFrame(tick);
